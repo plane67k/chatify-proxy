@@ -7450,6 +7450,21 @@
 </head>
 
 <body>
+<style id="cpIntroStyle">
+#cpIntro{position:fixed;inset:0;z-index:2147483646;background:#fff;display:flex;align-items:center;justify-content:center;gap:20px;overflow:hidden;pointer-events:none;font-family:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;animation:cpGone .3s ease 2s forwards}
+#cpIntro.dark{background:#333}
+#cpIntro i{width:140px;height:140px;flex-shrink:0;border-radius:50%;background:#34a853;animation:cpRise 1.02s ease-in-out both,cpShift .24s ease-out .91s forwards}
+#cpIntro b{font-size:52px;font-weight:700;color:#222;letter-spacing:2px;white-space:nowrap;animation:cpReveal .4s ease-out .7s both,cpFlash 1s ease-in-out 1.1s forwards}
+#cpIntro.dark b{color:#949494}
+@keyframes cpRise{0%{transform:scale(7.75)}100%{transform:translateX(30%) scale(1)}}
+@keyframes cpShift{0%{transform:translateX(10%)}100%{transform:translateX(0)}}
+@keyframes cpReveal{0%{opacity:0;transform:translateX(-100%)}100%{opacity:1;transform:translateX(0)}}
+@keyframes cpFlash{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes cpGone{to{opacity:0;visibility:hidden}}
+@media(max-width:768px){#cpIntro i{width:90px;height:90px}#cpIntro b{font-size:34px}}
+</style>
+<div id="cpIntro" aria-hidden="true"><i></i><b>chatify-proxy</b></div>
+<script>(function(){var t;try{t=localStorage.getItem('chatify-theme')}catch(e){}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.getElementById('cpIntro').className='dark';})();</script>
     <noscript>
         <style>
             .gust-noscript {
@@ -7935,7 +7950,7 @@
                             <div class="nt-date" id="ntDate">-</div>
                             <div class="nt-time" id="ntTime" style="display:flex;align-items:center;gap:12px;">--:-- <i id="ntTimeIcon" class="fas fa-moon" style="font-size:0.85em;color:var(--ac);"></i></div>
                         </div>
-                        <div class="nt-brand" style="position:relative;"><img src="https://res.cloudinary.com/dceqg5cky/image/upload/v1761362743/SDG_log-removebg-preview_bslq5d.png" alt="" style="height:64px"><span>chatify-proxy</span>
+                        <div class="nt-brand" style="position:relative;"><img src="https://res.cloudinary.com/dceqg5cky/image/upload/SDG_log-removebg-preview_bslq5d.png" alt="" style="height:64px"><span>chatify-proxy</span>
                         </div>
                         <div class="nt-search">
                             <div class="nt-search-engine" id="ntEngine">
@@ -7952,6 +7967,7 @@
                             <input id="ntSearch" placeholder="Search or enter address" autocomplete="off">
                             <button id="ntSearchBtn" type="button" aria-label="Go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
                         </div>
+                        <div class="cp-panel"><h2>Browsing Made Easy</h2><p>Your own web proxy, your own rules.</p><small>© 2026 chatify-proxy</small></div>
                         <div class="nt-favorites" id="ntFavorites"></div>
                     </div>
                 </div>
@@ -48711,6 +48727,38 @@ body{background:var(--bg0)!important;color:var(--tx)!important}
 #ntSearchBtn svg{display:block;width:22px;height:22px;flex:none}
 @media(max-width:480px){#newtab:not(.skin-ntp) .nt-content{padding:36px 16px}#newtab:not(.skin-ntp) .nt-search input{font-size:13px}}
 </style>
+<style id="chatifyCard">
+/* Chatify Google two-panel card, homepage only */
+#newtab:not(.skin-ntp) .nt-content{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:0;row-gap:22px;width:min(820px,calc(100% - 32px));min-height:400px;padding:0;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.2)}
+#newtab:not(.skin-ntp) .nt-brand{grid-column:1;grid-row:2;flex-direction:row!important;box-sizing:border-box;padding:0 24px;font-size:28px!important}
+#newtab:not(.skin-ntp) .nt-brand img{height:40px!important;margin:0}
+#newtab:not(.skin-ntp) .nt-search{grid-column:1;grid-row:3;justify-self:center;width:calc(100% - 48px)}
+#newtab:not(.skin-ntp) .nt-search input{font-size:14px}
+#ntSearchBtn{transition:transform .25s,box-shadow .25s}
+#ntSearchBtn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(76,175,80,.3)}
+.cp-panel{grid-column:2;grid-row:1/-1;align-self:stretch;justify-self:stretch;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;color:#fff;text-align:center;background:linear-gradient(145deg,#2e7d32 0%,#1b5e20 50%,#0d3b0f 100%)}
+.cp-panel::before{content:"";position:absolute;inset:0;background:url('https://i.pinimg.com/736x/97/5c/51/975c519ab0bec63a622623ae129681ef.jpg') center/cover;opacity:.2}
+.cp-panel>*{position:relative}
+.cp-panel h2{font-size:1.8rem;font-weight:800;margin:0 0 6px;letter-spacing:-.5px;color:#fff}
+.cp-panel p{font-size:.9rem;opacity:.85;margin:0}
+.cp-panel small{font-size:10px;opacity:.6;margin-top:18px;letter-spacing:.5px}
+@media(max-width:768px){
+#newtab:not(.skin-ntp) .nt-content{grid-template-columns:1fr;grid-template-rows:auto auto auto;row-gap:0;min-height:0}
+#newtab:not(.skin-ntp) .nt-brand{grid-row:2;padding:28px 16px 20px}
+#newtab:not(.skin-ntp) .nt-search{grid-row:3;margin-bottom:32px!important;width:calc(100% - 32px)}
+.cp-panel{grid-column:1;grid-row:1;min-height:160px}
+}
+#cpBurst{position:fixed;inset:0;z-index:2147483645;pointer-events:none;background:#4caf50;animation:cpBurst 1.1s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes cpBurst{0%{clip-path:circle(0 at var(--x) var(--y));opacity:1}60%{clip-path:circle(150% at var(--x) var(--y));opacity:1}100%{clip-path:circle(150% at var(--x) var(--y));opacity:0}}
+</style>
+<script id="chatifyBurst">
+/* Visual only: the existing search handler runs as before */
+(function(){var b=document.getElementById('ntSearchBtn'),i=document.getElementById('ntSearch');if(!b||!i)return;
+b.addEventListener('click',function(){if(!i.value.trim()||document.getElementById('cpBurst'))return;
+var r=b.getBoundingClientRect(),o=document.createElement('div');o.id='cpBurst';
+o.style.setProperty('--x',(r.left+r.width/2)+'px');o.style.setProperty('--y',(r.top+r.height/2)+'px');
+document.body.appendChild(o);setTimeout(function(){o.remove()},1150);},true);})();
+</script>
 <script id="chatifyThemeToggle">
 (function(){var r=document.documentElement,n=document.querySelector('.navbar');if(!n)return;
 var b=document.createElement('button');b.id='cfTheme';b.type='button';b.title='Toggle light/dark mode';b.setAttribute('aria-label',b.title);

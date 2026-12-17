@@ -25,9 +25,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="GUST: A service worker -less web proxy" />
-    <title>GUST Browser</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%239de5ff' d='M288 32c0 17.7 14.3 32 32 32h32c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H352c53 0 96-43 96-96s-43-96-96-96H320c-17.7 0-32 14.3-32 32zm64 352c0 17.7 14.3 32 32 32h32c53 0 96-43 96-96s-43-96-96-96H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H384c-17.7 0-32 14.3-32 32zM128 512h32c53 0 96-43 96-96s-43-96-96-96H32c-17.7 0-32 14.3-32 32s14.3 32 32 32H160c17.7 0 32 14.3 32 32s-14.3 32-32 32H128c-17.7 0-32 14.3-32 32s14.3 32 32 32z'/%3E%3C/svg%3E" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; connect-src ws: wss: blob: data: https: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src blob: data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src blob: data: https://www.google.com https://*.gstatic.com; media-src blob: data:; frame-src blob: data: about:; child-src blob: data: about:; worker-src blob: data:; object-src blob: data:; manifest-src 'none';" />
+    <title>chatify-proxy</title>
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/dceqg5cky/image/upload/v1761362743/SDG_log-removebg-preview_bslq5d.png">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; connect-src ws: wss: blob: data: https: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src blob: data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src blob: data: https://res.cloudinary.com https://www.google.com https://*.gstatic.com; media-src blob: data:; frame-src blob: data: about:; child-src blob: data: about:; worker-src blob: data:; object-src blob: data:; manifest-src 'none';" />
     <!-- Shell UI icons, fonts, and helper assets load directly through the browser for instant startup & zero WISP/base64 overhead (with automatic WISP fallback if blocked; proxied page iframes remain strictly locked to GUST_STRICT_FRAME_CSP) -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,8 +52,8 @@
             --tx: #f0f4f8;
             --tx2: #b8c4d0;
             --tx3: #7d8a98;
-            --ac: #9de5ff;
-            --ac2: #70d4ff;
+            --ac: #4caf50;
+            --ac2: #66bb6a;
             --ok: #8aefb0;
             --warn: #f8dc75;
             --err: #ff9595;
@@ -329,7 +329,7 @@
         }
 
         .tab-mute-icon:hover {
-            background: rgba(157,229,255,.15);
+            background: rgba(76,175,80,.15);
         }
 
         .tab.muted .tab-mute-icon,
@@ -638,7 +638,7 @@
         }
         .omnibox.drag-over {
             border-color: var(--ac) !important;
-            background: rgba(157, 229, 255, 0.07) !important;
+            background: rgba(76,175,80, 0.07) !important;
             cursor: copy !important;
         }
         .omnibox.drag-over .url-input {
@@ -1143,7 +1143,7 @@
         #devToggle.active, #codeBtn.active, #aiBtn.active {
             border: 1px solid var(--ac) !important;
             color: var(--ac);
-            background: rgba(157, 229, 255, 0.07);
+            background: rgba(76,175,80, 0.07);
         }
 
         #zapElement.zap-picking,
@@ -2063,8 +2063,8 @@
         }
 
         .element-content.selected {
-            background: rgba(100, 210, 255, 0.18) !important;
-            box-shadow: inset 2px 0 0 rgba(100, 210, 255, 0.7);
+            background: rgba(76,175,80, 0.18) !important;
+            box-shadow: inset 2px 0 0 rgba(76,175,80, 0.7);
         }
 
         .element-toggle {
@@ -2149,10 +2149,10 @@
 
         
         .gust-highlight {
-            outline: 2.5px solid rgba(100, 210, 255, 0.92) !important;
+            outline: 2.5px solid rgba(76,175,80, 0.92) !important;
             outline-offset: 0px !important;
-            box-shadow: 0 0 0 5px rgba(100, 210, 255, 0.22), inset 0 0 0 9999px rgba(100, 210, 255, 0.18) !important;
-            background: rgba(100, 210, 255, 0.18) !important;
+            box-shadow: 0 0 0 5px rgba(76,175,80, 0.22), inset 0 0 0 9999px rgba(76,175,80, 0.18) !important;
+            background: rgba(76,175,80, 0.18) !important;
         }
 
         .log-head {
@@ -2584,7 +2584,7 @@
         }
 
         .nt-search-engine:hover {
-            border-color: rgba(157, 229, 255, .4);
+            border-color: rgba(76,175,80, .4);
             background: rgba(20, 24, 30, .95);
         }
 
@@ -2595,7 +2595,7 @@
         }
 
         .nt-search-engine.open {
-            border-color: rgba(157, 229, 255, .5);
+            border-color: rgba(76,175,80, .5);
             background: rgba(20, 24, 30, 1);
         }
 
@@ -2749,7 +2749,7 @@
         }
 
         .nt-fav-box:hover {
-            background: rgba(157, 229, 255, .15);
+            background: rgba(76,175,80, .15);
             border-color: var(--ac);
         }
 
@@ -2919,8 +2919,8 @@
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: rgba(157, 229, 255, 0.15);
-            border: 1px solid rgba(157, 229, 255, 0.3);
+            background: rgba(76,175,80, 0.15);
+            border: 1px solid rgba(76,175,80, 0.3);
             color: var(--ac);
             cursor: pointer;
             display: grid;
@@ -2931,8 +2931,8 @@
         }
 
         .nt-wallpaper-btn:hover {
-            background: rgba(157, 229, 255, 0.25);
-            border-color: rgba(157, 229, 255, 0.5);
+            background: rgba(76,175,80, 0.25);
+            border-color: rgba(76,175,80, 0.5);
         }
 
         .nt-wallpaper-btn i {
@@ -3171,7 +3171,7 @@
         }
 
         .site-info-icon.neutral {
-            background: rgba(157, 229, 255, .12);
+            background: rgba(76,175,80, .12);
             color: var(--ac);
         }
 
@@ -3553,7 +3553,7 @@
             background: var(--surface2);
         }
         .locale-dropdown-option.selected {
-            background: rgba(157, 229, 255, 0.15);
+            background: rgba(76,175,80, 0.15);
             color: var(--ac);
         }
 
@@ -3644,8 +3644,8 @@
         }
 
         .settings-engine-btn.active {
-            border-color: rgba(157, 229, 255, 0.45);
-            background: rgba(157, 229, 255, 0.08);
+            border-color: rgba(76,175,80, 0.45);
+            background: rgba(76,175,80, 0.08);
             color: var(--ac);
         }
 
@@ -3796,7 +3796,7 @@
         }
 
         .settings-nav-item.active {
-            background: rgba(157, 229, 255, 0.1);
+            background: rgba(76,175,80, 0.1);
             color: var(--ac);
         }
 
@@ -4643,9 +4643,9 @@
         }
 
         .nt-engine-dropdown button.active {
-            background: rgba(157, 229, 255, 0.1);
+            background: rgba(76,175,80, 0.1);
             color: var(--ac);
-            border-color: rgba(157, 229, 255, 0.2);
+            border-color: rgba(76,175,80, 0.2);
         }
 
         
@@ -5041,7 +5041,7 @@
         .sp-side { position: absolute; left: 0; top: 0; bottom: 0; width: 9px; }
         /* default GUST preview */
         .skin-prev.sk-default { background: #0d0f12; }
-        .sk-default .sp-tab { background: #181c21; border: 1px solid #9de5ff; border-radius: 4px; width: 40px; height: 13px; align-self: center; }
+        .sk-default .sp-tab { background: #181c21; border: 1px solid #4caf50; border-radius: 4px; width: 40px; height: 13px; align-self: center; }
         .sk-default .sp-tab.sp-inactive { border-color: transparent; background: rgba(255,255,255,.08); opacity: 1; width: 36px; }
         .sk-default .sp-bar { background: #181c21; border-top: 1px solid #4f5963; }
         .sk-default .sp-omni { background: #252b33; }
@@ -5084,7 +5084,7 @@
         .sk-gx .sp-body { background: #12101a; }
         /* gust+ preview */
         .skin-prev.sk-plus { background: linear-gradient(160deg, #1c1730 0%, #0d0f12 65%); }
-        .sk-plus .sp-tab { background: linear-gradient(90deg, #9de5ff, #c9a2ff); border-radius: 7px 7px 0 0; }
+        .sk-plus .sp-tab { background: linear-gradient(90deg, #4caf50, #c9a2ff); border-radius: 7px 7px 0 0; }
         .sk-plus .sp-bar { background: #181425; }
         .sk-plus .sp-omni { background: #241f38; }
         .sk-plus .sp-dot { background: #c9a2ff; }
@@ -6058,16 +6058,16 @@
         .skin-prev.sk-custom {
             background: linear-gradient(135deg, #12151e 0%, #1b1528 50%, #102026 100%);
             background-image:
-                radial-gradient(circle at 20% 20%, rgba(157,229,255,.18), transparent 55%),
+                radial-gradient(circle at 20% 20%, rgba(76,175,80,.18), transparent 55%),
                 radial-gradient(circle at 80% 80%, rgba(255,140,210,.18), transparent 55%),
                 linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 10px 10px, 10px 10px;
         }
-        .sk-custom .sp-tab { background: linear-gradient(90deg, #9de5ff, #c9a2ff); }
+        .sk-custom .sp-tab { background: linear-gradient(90deg, #4caf50, #c9a2ff); }
         .sk-custom .sp-tab.sp-inactive { background: rgba(255,255,255,.14); }
         .sk-custom .sp-bar { background: rgba(255,255,255,.08); }
-        .sk-custom .sp-omni { background: rgba(255,255,255,.14); border: 1px dashed rgba(157,229,255,.45); }
+        .sk-custom .sp-omni { background: rgba(255,255,255,.14); border: 1px dashed rgba(76,175,80,.45); }
         .sk-custom .sp-body { background: rgba(10,12,18,.55); }
 
         html:not([data-skin="custom"]) #customSkinStudioCard { display: none; }
@@ -6091,7 +6091,7 @@
             transition: border-color .12s, background .12s, color .12s;
         }
         .cskin-part-btn:hover { border-color: var(--bd2); color: var(--tx); }
-        .cskin-part-btn.active { border-color: var(--ac); color: var(--tx); background: rgba(157,229,255,.1); }
+        .cskin-part-btn.active { border-color: var(--ac); color: var(--tx); background: rgba(76,175,80,.1); }
         .cskin-part-btn.has-css { border-left: 3px solid var(--ac); }
         .cskin-part-dot {
             width: 6px; height: 6px; border-radius: 50%; background: var(--ac); margin-left: auto;
@@ -6110,7 +6110,7 @@
             padding: 3px 8px; border-radius: 6px; border: 1px solid var(--bd); background: var(--bg0);
             color: var(--ac); font-family: var(--mono); font-size: 11px; cursor: pointer;
         }
-        .cskin-chip:hover { border-color: var(--ac); background: rgba(157,229,255,.1); }
+        .cskin-chip:hover { border-color: var(--ac); background: rgba(76,175,80,.1); }
         .cskin-scribble-drawer {
             display: none; margin-top: 10px; padding: 12px; border-radius: 10px;
             background: var(--bg0); border: 1px solid var(--bd);
@@ -6281,9 +6281,9 @@
             width: 28px;
             height: 28px;
             border-radius: 8px;
-            background: rgba(157, 229, 255, 0.12);
-            border: 1px solid rgba(157, 229, 255, 0.25);
-            color: var(--ac, #9de5ff);
+            background: rgba(76,175,80, 0.12);
+            border: 1px solid rgba(76,175,80, 0.25);
+            color: var(--ac, #4caf50);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -6323,9 +6323,9 @@
         .gust-update-sha {
             font-family: var(--mono);
             font-size: 11px;
-            color: var(--ac, #9de5ff);
-            background: rgba(157, 229, 255, 0.08);
-            border: 1px solid rgba(157, 229, 255, 0.2);
+            color: var(--ac, #4caf50);
+            background: rgba(76,175,80, 0.08);
+            border: 1px solid rgba(76,175,80, 0.2);
             border-radius: 4px;
             padding: 1px 5px;
             margin-right: 4px;
@@ -6352,7 +6352,7 @@
             height: 32px;
             border: none;
             border-radius: 8px;
-            background: var(--ac, #9de5ff);
+            background: var(--ac, #4caf50);
             color: #0b1015;
             font-weight: 700;
             font-size: 12.5px;
@@ -6404,7 +6404,7 @@
             text-transform: uppercase;
             color: #d8f3ff;
             background: linear-gradient(135deg, rgba(220, 53, 86, 0.28), rgba(46, 204, 113, 0.24));
-            border: 1px solid rgba(157, 229, 255, 0.32);
+            border: 1px solid rgba(76,175,80, 0.32);
             vertical-align: middle;
         }
 
@@ -6451,7 +6451,7 @@
         }
         html[data-holiday="xmas"]:not([data-skin]) .tab.active {
             box-shadow: inset 0 2px 0 rgba(232, 248, 255, 0.82);
-            border-color: rgba(157, 229, 255, 0.35);
+            border-color: rgba(76,175,80, 0.35);
         }
         html[data-holiday="xmas"] #gustHolidayLights {
             display: block;
@@ -6539,11 +6539,11 @@
 
         /* ── Festive Focus Glows ── */
         html[data-holiday="xmas"]:not([data-skin]) .omnibox:focus-within {
-            border-color: rgba(157, 229, 255, 0.65);
-            box-shadow: 0 0 0 2px rgba(157, 229, 255, 0.14);
+            border-color: rgba(76,175,80, 0.65);
+            box-shadow: 0 0 0 2px rgba(76,175,80, 0.14);
         }
         html[data-holiday="xmas"] .nt-search:focus-within {
-            box-shadow: 0 0 0 2px rgba(157, 229, 255, 0.22), 0 8px 24px rgba(46, 204, 113, 0.14);
+            box-shadow: 0 0 0 2px rgba(76,175,80, 0.22), 0 8px 24px rgba(46, 204, 113, 0.14);
         }
 
         /* ── Hanging Icicles under Navbar (static lightweight CSS, zero filter animation) ── */
@@ -6619,7 +6619,7 @@
 
         /* ── New Tab Page: Santa Hat on GUST Brand ── */
         html[data-holiday="xmas"] .nt-brand {
-            text-shadow: 0 0 22px rgba(157, 229, 255, 0.24);
+            text-shadow: 0 0 22px rgba(76,175,80, 0.24);
         }
         html[data-holiday="xmas"] #gustSantaHat {
             display: block;
@@ -6663,7 +6663,7 @@
             padding: 6px 14px;
             border-radius: 999px;
             background: linear-gradient(135deg, rgba(16, 30, 42, 0.88), rgba(32, 18, 28, 0.86));
-            border: 1px solid rgba(157, 229, 255, 0.28);
+            border: 1px solid rgba(76,175,80, 0.28);
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.30);
             color: #eaf7ff;
             font-size: 12.5px;
@@ -6679,7 +6679,7 @@
             border-color: rgba(255, 209, 102, 0.55);
         }
         html[data-holiday="xmas"] #gustHolidayBanner .hl-spin {
-            color: #9de5ff;
+            color: #4caf50;
             animation: holiday-flake-spin 12s linear infinite;
         }
         html[data-holiday="xmas"] #gustHolidayBanner .hl-accent {
@@ -6970,9 +6970,9 @@
             gap: 6px;
         }
         .wisp-guide-link-btn {
-            background: rgba(157, 229, 255, 0.12);
+            background: rgba(76,175,80, 0.12);
             color: var(--ac);
-            border: 1px solid rgba(157, 229, 255, 0.32);
+            border: 1px solid rgba(76,175,80, 0.32);
             border-radius: 999px;
             padding: 4px 10px;
             font-size: 11.5px;
@@ -6984,7 +6984,7 @@
             transition: background 0.15s, border-color 0.15s;
         }
         .wisp-guide-link-btn:hover {
-            background: rgba(157, 229, 255, 0.22);
+            background: rgba(76,175,80, 0.22);
             border-color: var(--ac);
         }
         .wisp-custom-add-row {
@@ -7009,7 +7009,7 @@
         }
         .wisp-custom-item.active {
             border-color: var(--ac);
-            background: rgba(157, 229, 255, 0.08);
+            background: rgba(76,175,80, 0.08);
         }
         .wisp-custom-meta {
             flex: 1;
@@ -7086,8 +7086,8 @@
             width: 26px;
             height: 26px;
             border-radius: 50%;
-            background: rgba(157, 229, 255, 0.16);
-            border: 1px solid rgba(157, 229, 255, 0.4);
+            background: rgba(76,175,80, 0.16);
+            border: 1px solid rgba(76,175,80, 0.4);
             color: var(--ac);
             font-weight: 700;
             font-size: 12.5px;
@@ -7133,7 +7133,7 @@
             transition: all 0.15s;
         }
         .wisp-tut-tab.active {
-            background: rgba(157, 229, 255, 0.14);
+            background: rgba(76,175,80, 0.14);
             border-color: var(--ac);
             color: var(--tx);
         }
@@ -7175,7 +7175,7 @@
         .gl-title-row { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
         .gl-status-pill {
             font-size: 10px; font-family: var(--mono); padding: 2px 7px; border-radius: 999px;
-            background: rgba(157,229,255,0.12); color: var(--ac); border: 1px solid rgba(157,229,255,0.22);
+            background: rgba(76,175,80,0.12); color: var(--ac); border: 1px solid rgba(76,175,80,0.22);
         }
         .gl-status-pill.ok { background: rgba(138,239,176,0.14); color: var(--ok); border-color: rgba(138,239,176,0.28); }
         .gl-status-pill.warn { background: rgba(248,220,117,0.14); color: var(--warn); border-color: rgba(248,220,117,0.28); }
@@ -7202,10 +7202,10 @@
         .gl-name-input:focus { border-bottom: 1px solid var(--ac); }
         .gl-my-code {
             font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
-            padding: 4px 8px; border-radius: 7px; background: rgba(157,229,255,0.12);
-            color: var(--ac); border: 1px solid rgba(157,229,255,0.25); cursor: pointer;
+            padding: 4px 8px; border-radius: 7px; background: rgba(76,175,80,0.12);
+            color: var(--ac); border: 1px solid rgba(76,175,80,0.25); cursor: pointer;
         }
-        .gl-my-code:hover { background: rgba(157,229,255,0.22); }
+        .gl-my-code:hover { background: rgba(76,175,80,0.22); }
 
         .gl-tabs {
             display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px;
@@ -7223,7 +7223,7 @@
 
         .gl-radar {
             position: relative; min-height: 112px; border-radius: 12px;
-            background: radial-gradient(circle at center, rgba(157,229,255,0.09) 0%, rgba(255,255,255,0.02) 70%);
+            background: radial-gradient(circle at center, rgba(76,175,80,0.09) 0%, rgba(255,255,255,0.02) 70%);
             border: 1px solid rgba(255,255,255,0.08); padding: 10px; overflow: hidden;
             display: flex; flex-direction: column; gap: 8px;
         }
@@ -7259,8 +7259,8 @@
         }
         .gl-peer-chip:hover { border-color: var(--ac); transform: translateY(-1px); }
         .gl-peer-chip.selected {
-            border-color: var(--ac); background: rgba(157,229,255,0.16);
-            box-shadow: 0 0 0 2px rgba(157,229,255,0.15);
+            border-color: var(--ac); background: rgba(76,175,80,0.16);
+            box-shadow: 0 0 0 2px rgba(76,175,80,0.15);
         }
         .gl-peer-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
@@ -7283,12 +7283,12 @@
 
         .gl-drop-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
         .gl-dropzone {
-            border: 1.5px dashed rgba(157,229,255,0.28); border-radius: 10px; padding: 12px;
+            border: 1.5px dashed rgba(76,175,80,0.28); border-radius: 10px; padding: 12px;
             text-align: center; font-size: 12px; color: var(--tx2); cursor: pointer;
-            background: rgba(157,229,255,0.03); transition: .15s;
+            background: rgba(76,175,80,0.03); transition: .15s;
         }
         .gl-dropzone:hover, .gl-dropzone.drag {
-            border-color: var(--ac); background: rgba(157,229,255,0.1); color: var(--tx);
+            border-color: var(--ac); background: rgba(76,175,80,0.1); color: var(--tx);
         }
         .gl-text-row { display: flex; gap: 6px; }
         .gl-text-input {
@@ -7320,7 +7320,7 @@
             color: var(--tx2); display: inline-flex; align-items: center; gap: 5px;
         }
         .gl-chip-toggle.on {
-            background: rgba(157,229,255,0.16); border-color: rgba(157,229,255,0.35); color: var(--ac);
+            background: rgba(76,175,80,0.16); border-color: rgba(76,175,80,0.35); color: var(--ac);
         }
 
         /* Co-Browse Overlay inside .view */
@@ -7425,7 +7425,7 @@
         .gl-toast {
             pointer-events: auto; padding: 12px; border-radius: 14px;
             background: rgba(18, 22, 28, 0.96); backdrop-filter: blur(16px);
-            border: 1px solid rgba(157,229,255,0.3); box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+            border: 1px solid rgba(76,175,80,0.3); box-shadow: 0 12px 32px rgba(0,0,0,0.55);
             display: flex; flex-direction: column; gap: 8px; color: var(--tx);
             animation: glSlideIn .2s ease-out;
         }
@@ -7573,7 +7573,7 @@
             .gust-noscript-steps p {
                 font-size: 13px;
                 font-weight: 600;
-                color: #9de5ff;
+                color: #4caf50;
                 margin-bottom: 10px;
             }
             .gust-noscript-steps ol {
@@ -7589,7 +7589,7 @@
                 line-height: 1.6;
             }
             .gust-noscript-alt a {
-                color: #9de5ff;
+                color: #4caf50;
             }
         </style>
         <span id="limited-mode"></span>
@@ -7601,7 +7601,7 @@
                 </div>
                 <div class="gust-noscript-title">Woah there!</div>
                 <div class="gust-noscript-body">
-                    GUST needs JavaScript to run. It looks like JavaScript is currently
+                    chatify-proxy needs JavaScript to run. It looks like JavaScript is currently
                     disabled, possibly because this file is being opened as a
                     <code style="background:#252b33;padding:1px 5px;border-radius:4px;font-size:12px;">file://</code>
                     or
@@ -7820,7 +7820,7 @@
                     <div class="gl-head">
                         <div class="gl-title-row">
                             <i class="fas fa-tower-broadcast" style="color:var(--ac);"></i>
-                            <span>GUST Link</span>
+                            <span>chatify-proxy Link</span>
                             <span class="gl-status-pill" id="glStatusPill">Connecting…</span>
                         </div>
                         <button class="gl-icon-btn" id="glPanelClose" title="Close"><i class="fas fa-xmark"></i></button>
@@ -7833,7 +7833,7 @@
                     </div>
 
                     <div class="gl-tabs">
-                        <button class="gl-tab active" data-tab="drop"><i class="fas fa-paper-plane"></i>GUST Drop</button>
+                        <button class="gl-tab active" data-tab="drop"><i class="fas fa-paper-plane"></i>chatify-proxy Drop</button>
                         <button class="gl-tab" data-tab="party"><i class="fas fa-users"></i>Watch Party</button>
                     </div>
 
@@ -7845,7 +7845,7 @@
                                 <span id="glLobbyLabel">Scanning…</span>
                             </div>
                             <div class="gl-peers" id="glNearbyPeers"></div>
-                            <div class="gl-peer-empty" id="glNearbyEmpty">Looking for nearby GUST users…<br>Anyone on your Wi-Fi or relay appears here automatically.</div>
+                            <div class="gl-peer-empty" id="glNearbyEmpty">Looking for nearby chatify-proxy users…<br>Anyone on your Wi-Fi or relay appears here automatically.</div>
                         </div>
 
                         <div class="gl-code-row">
@@ -7935,28 +7935,7 @@
                             <div class="nt-date" id="ntDate">-</div>
                             <div class="nt-time" id="ntTime" style="display:flex;align-items:center;gap:12px;">--:-- <i id="ntTimeIcon" class="fas fa-moon" style="font-size:0.85em;color:var(--ac);"></i></div>
                         </div>
-                        <div class="nt-brand" style="position:relative;">
-                            <i class="fas fa-wind gust-icon-anim" style="margin-right: -4px;"></i>
-                            <span style="letter-spacing: 3px; display:inline-flex;">
-                                <span class="gust-letter-G">G</span><span class="gust-letter-U">U</span><span class="gust-letter-S">S</span><span class="gust-letter-T">T</span>
-                            </span>
-                            <span class="gust-badge-anim" style="
-                                font-size: 11px;
-                                font-weight: 700;
-                                letter-spacing: 0.05em;
-                                color: var(--ac);
-                                background: rgba(157,229,255,0.10);
-                                border: 1px solid rgba(157,229,255,0.35);
-                                border-radius: 6px;
-                                padding: 2px 7px;
-                                margin-left: 10px;
-                                vertical-align: middle;
-                                line-height: 1.4;
-                                font-family: var(--mono);
-                                position: relative;
-                                top: -16px;
-                                margin-left: -3px;
-                            ">v4.0</span>
+                        <div class="nt-brand" style="position:relative;"><img src="https://res.cloudinary.com/dceqg5cky/image/upload/v1761362743/SDG_log-removebg-preview_bslq5d.png" alt="" style="height:64px"><span>chatify-proxy</span>
                         </div>
                         <div class="nt-search">
                             <div class="nt-search-engine" id="ntEngine">
@@ -8293,7 +8272,7 @@
                 <div class="gust-update-toast" id="gustUpdateToast" role="status" aria-live="polite">
                     <div class="gust-update-head">
                         <div class="gust-update-icon"><i class="fas fa-cloud-arrow-down"></i></div>
-                        <div class="gust-update-title">GUST Update Available</div>
+                        <div class="gust-update-title">chatify-proxy Update Available</div>
                         <button class="gust-update-close" id="gustUpdateDismissBtn" title="Dismiss"><i class="fas fa-xmark"></i></button>
                     </div>
                     <div class="gust-update-meta" id="gustUpdateMeta"></div>
@@ -8400,7 +8379,7 @@
                                                         <i class="fas fa-book-open"></i> How to make your own WISP
                                                     </button>
                                                 </div>
-                                                <div class="settings-hint" style="margin-bottom:10px;">Paste your own self-hosted WISP link (even a plain domain or <code>https://</code> link — GUST automatically formats it to <code>wss://…/wisp/</code>). Save multiple links, test latency, and switch anytime.</div>
+                                                <div class="settings-hint" style="margin-bottom:10px;">Paste your own self-hosted WISP link (even a plain domain or <code>https://</code> link — chatify-proxy automatically formats it to <code>wss://…/wisp/</code>). Save multiple links, test latency, and switch anytime.</div>
                                                 <div class="wisp-custom-add-row">
                                                     <input type="text" class="settings-input" id="customWispNameInput" placeholder="Label (e.g. My Cloudflare WISP)" style="flex:1; min-width:140px;">
                                                     <input type="text" class="settings-input" id="customWispUrlInput" placeholder="wisp.yourdomain.com/wisp/ or wss://..." style="flex:2; min-width:200px;">
@@ -8428,7 +8407,7 @@
                                             <div class="settings-switch-row" style="margin-top:12px;">
                                                 <div>
                                                     <div class="settings-switch-label">Bare-only mode <span style="font-size:10px; font-weight:600; color:#facc15; margin-left:4px;">(strict — no wss://)</span></div>
-                                                    <div class="settings-hint">Locks GUST strictly to Bare v3, blocks all WISP / <code>wss://</code> connections, and auto-fails over across Bare servers on errors.</div>
+                                                    <div class="settings-hint">Locks chatify-proxy strictly to Bare v3, blocks all WISP / <code>wss://</code> connections, and auto-fails over across Bare servers on errors.</div>
                                                 </div>
                                                 <div class="settings-switch" id="settingsBareOnlySwitch" role="switch" tabindex="0" aria-checked="false">
                                                     <div class="settings-switch-track"><div class="settings-switch-thumb"></div></div>
@@ -8458,7 +8437,7 @@
                                                             <i class="fas fa-book-open"></i> How to make your own Bare
                                                         </button>
                                                     </div>
-                                                    <div class="settings-hint" style="margin-bottom:10px;">Paste your own self-hosted Bare v3 link (even a plain domain like <code>bare.yourdomain.com</code> — GUST automatically formats it to <code>https://…/bare/</code>). Test health, save multiple links, and switch anytime.</div>
+                                                    <div class="settings-hint" style="margin-bottom:10px;">Paste your own self-hosted Bare v3 link (even a plain domain like <code>bare.yourdomain.com</code> — chatify-proxy automatically formats it to <code>https://…/bare/</code>). Test health, save multiple links, and switch anytime.</div>
                                                     <div class="wisp-custom-add-row">
                                                         <input type="text" class="settings-input" id="customBareNameInput" placeholder="Label (e.g. My Cloudflare Bare)" style="flex:1; min-width:140px;">
                                                         <input type="text" class="settings-input" id="customBareUrlInput" placeholder="bare.yourdomain.com/bare/ or https://..." style="flex:2; min-width:200px;">
@@ -8478,7 +8457,7 @@
                                         <div class="settings-switch-row" id="settingsPoolRoundRobinRow">
                                             <div>
                                                 <div class="settings-switch-label">Enable Smart Pool</div>
-                                                <div class="settings-hint">Automatically picks the fastest server across your pool (WISP &amp; Bare, or Bare-only when strict mode is on) by live transfer rate and self-learned rate limits — no blind round-robin. When a server hits a rate limit, GUST lowers its concurrency cap, backs off, and shifts to the next-fastest server.</div>
+                                                <div class="settings-hint">Automatically picks the fastest server across your pool (WISP &amp; Bare, or Bare-only when strict mode is on) by live transfer rate and self-learned rate limits — no blind round-robin. When a server hits a rate limit, chatify-proxy lowers its concurrency cap, backs off, and shifts to the next-fastest server.</div>
                                             </div>
                                             <div class="settings-switch" id="settingsPoolModeSwitch">
                                                 <div class="settings-switch-track"><div class="settings-switch-thumb"></div></div>
@@ -8995,7 +8974,7 @@
                                 <div class="settings-card">
                                     <div class="settings-card-head"><i class="fas fa-mask"></i> Browser Skin</div>
                                     <div class="settings-card-body">
-                                        <div class="settings-hint" style="margin-bottom:14px;">Disguise GUST as another
+                                        <div class="settings-hint" style="margin-bottom:14px;">Disguise chatify-proxy as another
                                             browser. Tabs, toolbar, menus and browser-specific extras are all
                                             re-dressed to match the real thing.</div>
                                         <div class="skin-tile-grid" id="skinTileGrid">
@@ -9005,7 +8984,7 @@
                                                     <div class="sp-bar"><span class="sp-dot"></span><span class="sp-dot"></span><span class="sp-omni"></span><span class="sp-dot"></span></div>
                                                     <div class="sp-body"></div>
                                                 </div>
-                                                <div class="skin-tile-name"><i class="fas fa-wind" style="color:#9de5ff;"></i><span>GUST</span><span class="skin-tile-check"><i class="fas fa-check"></i></span></div>
+                                                <div class="skin-tile-name"><i class="fas fa-wind" style="color:#4caf50;"></i><span>chatify-proxy</span><span class="skin-tile-check"><i class="fas fa-check"></i></span></div>
                                             </button>
                                             <button class="skin-tile" data-skinval="chrome">
                                                 <div class="skin-prev sk-chrome">
@@ -9053,7 +9032,7 @@
                                                     <div class="sp-bar"><span class="sp-dot"></span><span class="sp-dot"></span><span class="sp-omni"></span><span class="sp-dot"></span></div>
                                                     <div class="sp-body"></div>
                                                 </div>
-                                                <div class="skin-tile-name"><i class="fas fa-wand-magic-sparkles" style="color:#c9a2ff;"></i><span>GUST+</span><span class="skin-tile-check"><i class="fas fa-check"></i></span></div>
+                                                <div class="skin-tile-name"><i class="fas fa-wand-magic-sparkles" style="color:#c9a2ff;"></i><span>chatify-proxy+</span><span class="skin-tile-check"><i class="fas fa-check"></i></span></div>
                                             </button>
                                             <button class="skin-tile" data-skinval="custom">
                                                 <div class="skin-prev sk-custom">
@@ -9061,17 +9040,17 @@
                                                     <div class="sp-bar"><span class="sp-dot"></span><span class="sp-dot"></span><span class="sp-omni"></span><span class="sp-dot"></span></div>
                                                     <div class="sp-body"></div>
                                                 </div>
-                                                <div class="skin-tile-name"><i class="fas fa-paintbrush" style="color:#9de5ff;"></i><span>Custom</span><span class="skin-tile-check"><i class="fas fa-check"></i></span></div>
+                                                <div class="skin-tile-name"><i class="fas fa-paintbrush" style="color:#4caf50;"></i><span>Custom</span><span class="skin-tile-check"><i class="fas fa-check"></i></span></div>
                                             </button>
                                         </div>
-                                        <div class="settings-hint" style="margin-top:12px;">*A note on GUST+ &amp; Custom. GUST+ mixes pieces from existing browser masks. <b>Custom</b> lets you write CSS replacements for any part of GUST directly.</div>
+                                        <div class="settings-hint" style="margin-top:12px;">*A note on chatify-proxy+ &amp; Custom. chatify-proxy+ mixes pieces from existing browser masks. <b>Custom</b> lets you write CSS replacements for any part of chatify-proxy directly.</div>
                                     </div>
                                 </div>
 
                                 <div class="settings-card" id="customSkinStudioCard">
                                     <div class="settings-card-head"><i class="fas fa-code" style="color:var(--ac);"></i> Custom CSS Overrides</div>
                                     <div class="settings-card-body">
-                                        <div class="settings-hint" style="margin-bottom:12px;">Replace or override the CSS for any part of GUST. Pick a part on the left, click <b>Load Default CSS</b> to inspect/edit GUST's built-in rules, or write your own CSS from scratch. Press <code>Ctrl+Shift+Alt+R</code> anytime to emergency-reset if CSS hides controls.</div>
+                                        <div class="settings-hint" style="margin-bottom:12px;">Replace or override the CSS for any part of chatify-proxy. Pick a part on the left, click <b>Load Default CSS</b> to inspect/edit chatify-proxy's built-in rules, or write your own CSS from scratch. Press <code>Ctrl+Shift+Alt+R</code> anytime to emergency-reset if CSS hides controls.</div>
 
                                         <div class="cskin-toolbar">
                                             <button class="plus-chip" id="cskinLoadDefBtn" title="Populate this part with GUST's default CSS so you can modify it"><i class="fas fa-file-import"></i> Load Default CSS</button>
@@ -9107,7 +9086,7 @@
                                                         <div style="font-size:12px;font-weight:700;color:var(--tx);">Draw Scribble → CSS Snippet</div>
                                                         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                                                             <input class="plus-text-input" id="cskinScribbleSel" value="#newTab" style="min-width:120px;padding:5px 8px;font-family:var(--mono);font-size:11.5px;" placeholder="Target selector (e.g. #newTab)">
-                                                            <input type="color" id="cskinBrushColor" value="#9de5ff" style="width:32px;height:30px;border:1px solid var(--bd);border-radius:6px;background:none;cursor:pointer;">
+                                                            <input type="color" id="cskinBrushColor" value="#4caf50" style="width:32px;height:30px;border:1px solid var(--bd);border-radius:6px;background:none;cursor:pointer;">
                                                             <input type="range" class="settings-slider" id="cskinBrushSize" min="3" max="20" step="1" value="8" style="width:80px;" title="Brush size">
                                                         </div>
                                                         <label style="font-size:11.5px;color:var(--tx2);display:flex;align-items:center;gap:6px;cursor:pointer;">
@@ -9127,12 +9106,12 @@
                                 </div>
 
                                 <div class="settings-card" id="holidayThemeCard">
-                                    <div class="settings-card-head"><i class="fas fa-snowflake" style="color:#9de5ff;"></i> Holiday Theme <span class="holiday-pill-tag" id="holidayThemeTag"><i class="fas fa-tree" style="color:#58e09b;"></i> Christmas</span></div>
+                                    <div class="settings-card-head"><i class="fas fa-snowflake" style="color:#4caf50;"></i> Holiday Theme <span class="holiday-pill-tag" id="holidayThemeTag"><i class="fas fa-tree" style="color:#58e09b;"></i> Christmas</span></div>
                                     <div class="settings-card-body">
                                         <div class="settings-switch-row">
                                             <div>
                                                 <div class="settings-switch-label">Enable holiday theme</div>
-                                                <div class="settings-hint">Festive snowfall, twinkling fairy lights, aurora skies, candy-cane loading bar, and interactive seasonal animations across GUST. Currently active: Christmas.</div>
+                                                <div class="settings-hint">Festive snowfall, twinkling fairy lights, aurora skies, candy-cane loading bar, and interactive seasonal animations across chatify-proxy. Currently active: Christmas.</div>
                                             </div>
                                             <div class="settings-switch" id="skinHolidaySwitch" role="switch" aria-checked="false" tabindex="0">
                                                 <div class="settings-switch-track">
@@ -9182,15 +9161,15 @@
                                 </div>
 
                                 <div class="settings-card" id="plusStudioCard">
-                                    <div class="settings-card-head"><i class="fas fa-wand-magic-sparkles"></i> GUST+ Studio</div>
+                                    <div class="settings-card-head"><i class="fas fa-wand-magic-sparkles"></i> chatify-proxy+ Studio</div>
                                     <div class="settings-card-body">
                                         <div class="settings-hint" style="margin-bottom:14px;">Build your own browser.
                                             Every row borrows that piece from a real mask — mix Chrome's tabs with
                                             Brave's toolbar and a Zen sidebar, or anything else. Touching any control
-                                            switches you to the GUST+ mask.</div>
+                                            switches you to the chatify-proxy+ mask.</div>
                                         <div class="plus-row"><span class="plus-row-label">Color theme</span>
                                             <div class="plus-seg" data-pluspart="theme">
-                                                <button data-val=""><i class="fas fa-wind" style="color:#9de5ff;"></i>GUST</button>
+                                                <button data-val=""><i class="fas fa-wind" style="color:#4caf50;"></i>chatify-proxy</button>
                                                 <button data-val="chrome"><i class="fab fa-chrome" style="color:#8ab4f8;"></i>Chrome</button>
                                                 <button data-val="brave"><i class="fab fa-brave" style="color:#fb542b;"></i>Brave</button>
                                                 <button data-val="firefox"><i class="fab fa-firefox-browser" style="color:#ff7139;"></i>Firefox</button>
@@ -9199,7 +9178,7 @@
                                         </div>
                                         <div class="plus-row"><span class="plus-row-label">Tab strip</span>
                                             <div class="plus-seg" data-pluspart="tabs">
-                                                <button data-val=""><i class="fas fa-wind" style="color:#9de5ff;"></i>GUST</button>
+                                                <button data-val=""><i class="fas fa-wind" style="color:#4caf50;"></i>chatify-proxy</button>
                                                 <button data-val="chrome"><i class="fab fa-chrome" style="color:#8ab4f8;"></i>Chrome</button>
                                                 <button data-val="brave"><i class="fab fa-brave" style="color:#fb542b;"></i>Brave</button>
                                                 <button data-val="firefox"><i class="fab fa-firefox-browser" style="color:#ff7139;"></i>Firefox</button>
@@ -9208,7 +9187,7 @@
                                         </div>
                                         <div class="plus-row"><span class="plus-row-label">Toolbar</span>
                                             <div class="plus-seg" data-pluspart="nav">
-                                                <button data-val=""><i class="fas fa-wind" style="color:#9de5ff;"></i>GUST</button>
+                                                <button data-val=""><i class="fas fa-wind" style="color:#4caf50;"></i>chatify-proxy</button>
                                                 <button data-val="chrome"><i class="fab fa-chrome" style="color:#8ab4f8;"></i>Chrome</button>
                                                 <button data-val="brave"><i class="fab fa-brave" style="color:#fb542b;"></i>Brave</button>
                                                 <button data-val="firefox"><i class="fab fa-firefox-browser" style="color:#ff7139;"></i>Firefox</button>
@@ -9217,7 +9196,7 @@
                                         </div>
                                         <div class="plus-row"><span class="plus-row-label">Address bar</span>
                                             <div class="plus-seg" data-pluspart="omni">
-                                                <button data-val=""><i class="fas fa-wind" style="color:#9de5ff;"></i>GUST</button>
+                                                <button data-val=""><i class="fas fa-wind" style="color:#4caf50;"></i>chatify-proxy</button>
                                                 <button data-val="chrome"><i class="fab fa-chrome" style="color:#8ab4f8;"></i>Chrome</button>
                                                 <button data-val="brave"><i class="fab fa-brave" style="color:#fb542b;"></i>Brave</button>
                                                 <button data-val="firefox"><i class="fab fa-firefox-browser" style="color:#ff7139;"></i>Firefox</button>
@@ -9226,7 +9205,7 @@
                                         </div>
                                         <div class="plus-row"><span class="plus-row-label">Browser menu</span>
                                             <div class="plus-seg" data-pluspart="menu">
-                                                <button data-val=""><i class="fas fa-wind" style="color:#9de5ff;"></i>GUST</button>
+                                                <button data-val=""><i class="fas fa-wind" style="color:#4caf50;"></i>chatify-proxy</button>
                                                 <button data-val="chrome"><i class="fab fa-chrome" style="color:#8ab4f8;"></i>Chrome</button>
                                                 <button data-val="brave"><i class="fab fa-brave" style="color:#fb542b;"></i>Brave</button>
                                                 <button data-val="firefox"><i class="fab fa-firefox-browser" style="color:#ff7139;"></i>Firefox</button>
@@ -9235,7 +9214,7 @@
                                         </div>
                                         <div class="plus-row"><span class="plus-row-label">Home screen</span>
                                             <div class="plus-seg" data-pluspart="home">
-                                                <button data-val=""><i class="fas fa-wind" style="color:#9de5ff;"></i>GUST</button>
+                                                <button data-val=""><i class="fas fa-wind" style="color:#4caf50;"></i>chatify-proxy</button>
                                                 <button data-val="chrome"><i class="fab fa-chrome" style="color:#8ab4f8;"></i>Chrome</button>
                                                 <button data-val="brave"><i class="fab fa-brave" style="color:#fb542b;"></i>Brave</button>
                                                 <button data-val="firefox"><i class="fab fa-firefox-browser" style="color:#ff7139;"></i>Firefox</button>
@@ -9260,17 +9239,17 @@
                                 </div>
 
                                 <div class="settings-card" id="plusModsCard">
-                                    <div class="settings-card-head"><i class="fas fa-toggle-on"></i> GUST+ Toolbar &amp; Modules</div>
+                                    <div class="settings-card-head"><i class="fas fa-toggle-on"></i> chatify-proxy+ Toolbar &amp; Modules</div>
                                     <div class="settings-card-body">
                                         <div class="settings-hint" style="margin-bottom:10px;">Every button and extra is
                                             its own switch — strip the toolbar to nothing or turn everything on at once.
-                                            Applies while the GUST+ mask is active.</div>
+                                            Applies while the chatify-proxy+ mask is active.</div>
                                         <div class="plus-mod-grid" id="plusModGrid"></div>
                                     </div>
                                 </div>
 
                                 <div class="settings-card" id="plusColorCard">
-                                    <div class="settings-card-head"><i class="fas fa-palette"></i> GUST+ Color Lab</div>
+                                    <div class="settings-card-head"><i class="fas fa-palette"></i> chatify-proxy+ Color Lab</div>
                                     <div class="settings-card-body">
                                         <div class="settings-hint" style="margin-bottom:12px;">Repaint anything. Core
                                             palette drives the whole UI; below it, every color the borrowed parts
@@ -9288,7 +9267,7 @@
                                 </div>
 
                                 <div class="settings-card" id="plusShapeCard">
-                                    <div class="settings-card-head"><i class="fas fa-shapes"></i> GUST+ Shape &amp; Type</div>
+                                    <div class="settings-card-head"><i class="fas fa-shapes"></i> chatify-proxy+ Shape &amp; Type</div>
                                     <div class="settings-card-body">
                                         <div class="plus-slider-row"><span class="plus-row-label">Corner radius</span>
                                             <input type="range" class="settings-slider" id="plusRadius" min="0" max="24" step="1" value="8">
@@ -9667,12 +9646,12 @@
                                     </div>
                                     <div class="settings-card-body">
                                         <div class="settings-hint" style="margin-bottom:14px; font-size:12.5px; line-height:1.55;">
-                                            <strong>What is a WISP proxy?</strong> It's a tiny server that acts as your own private bridge to the internet for GUST. Running your own means <strong>faster speeds</strong>, <strong>no shared traffic limits</strong>, and a custom link only you control — no coding required.
+                                            <strong>What is a WISP proxy?</strong> It's a tiny server that acts as your own private bridge to the internet for chatify-proxy. Running your own means <strong>faster speeds</strong>, <strong>no shared traffic limits</strong>, and a custom link only you control — no coding required.
                                         </div>
 
                                         <div class="wisp-tut-tabs" id="wispTutTabs">
                                             <button type="button" class="wisp-tut-tab active" data-wtab="cf"><i class="fas fa-cloud" style="color:#f6821f;"></i> Cloudflare + Custom Domain</button>
-                                            <button type="button" class="wisp-tut-tab" data-wtab="freehost"><i class="fas fa-rocket" style="color:#9de5ff;"></i> Free 1-Click Host (Render / Koyeb)</button>
+                                            <button type="button" class="wisp-tut-tab" data-wtab="freehost"><i class="fas fa-rocket" style="color:#4caf50;"></i> Free 1-Click Host (Render / Koyeb)</button>
                                         </div>
 
                                         <div class="wisp-tut-pane" data-wtab-pane="cf">
@@ -9712,15 +9691,15 @@
                                             <div class="wisp-tut-step">
                                                 <div class="wisp-tut-num">3</div>
                                                 <div class="wisp-tut-body">
-                                                    <strong>Copy your new link.</strong> Take the URL your host gives you (for example <code>https://my-wisp.onrender.com</code>) and paste it below — GUST will automatically convert it to <code>wss://my-wisp.onrender.com/wisp/</code> and test it!
+                                                    <strong>Copy your new link.</strong> Take the URL your host gives you (for example <code>https://my-wisp.onrender.com</code>) and paste it below — chatify-proxy will automatically convert it to <code>wss://my-wisp.onrender.com/wisp/</code> and test it!
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <div class="wisp-tut-step" style="border-color:rgba(157,229,255,0.32); background:rgba(157,229,255,0.05); margin-bottom:0;">
+                                        <div class="wisp-tut-step" style="border-color:rgba(76,175,80,0.32); background:rgba(76,175,80,0.05); margin-bottom:0;">
                                             <div class="wisp-tut-num">4</div>
                                             <div class="wisp-tut-body">
-                                                <strong>Plug your custom link straight into GUST!</strong>
+                                                <strong>Plug your custom link straight into chatify-proxy!</strong>
                                                 <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
                                                     <input type="text" class="settings-input" id="tutCustomWispInput" placeholder="e.g. wisp.yourdomain.com/wisp/ or wss://..." style="flex:1; min-width:210px;">
                                                     <button type="button" class="wisp-mini-btn primary" id="tutCustomWispApplyBtn" style="padding:0 14px; height:36px;"><i class="fas fa-bolt"></i> Test &amp; Use Link</button>
@@ -9783,7 +9762,7 @@
                                             <div class="wisp-tut-step">
                                                 <div class="wisp-tut-num">3</div>
                                                 <div class="wisp-tut-body">
-                                                    <strong>Copy your live HTTPS URL.</strong> Grab the URL your host gives you (like <code>https://my-bare.onrender.com</code>) and paste it below — GUST will auto-format it, verify Bare v3 support, and turn on Bare mode for you!
+                                                    <strong>Copy your live HTTPS URL.</strong> Grab the URL your host gives you (like <code>https://my-bare.onrender.com</code>) and paste it below — chatify-proxy will auto-format it, verify Bare v3 support, and turn on Bare mode for you!
                                                 </div>
                                             </div>
                                         </div>
@@ -9791,7 +9770,7 @@
                                         <div class="wisp-tut-step" style="border-color:rgba(250,204,21,0.34); background:rgba(250,204,21,0.05); margin-bottom:0;">
                                             <div class="wisp-tut-num" style="color:#facc15; border-color:rgba(250,204,21,0.45); background:rgba(250,204,21,0.14);">4</div>
                                             <div class="wisp-tut-body">
-                                                <strong>Plug your custom Bare v3 link straight into GUST!</strong>
+                                                <strong>Plug your custom Bare v3 link straight into chatify-proxy!</strong>
                                                 <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
                                                     <input type="text" class="settings-input" id="tutCustomBareInput" placeholder="e.g. bare.yourdomain.com/bare/ or https://..." style="flex:1; min-width:210px;">
                                                     <button type="button" class="wisp-mini-btn primary" id="tutCustomBareApplyBtn" style="padding:0 14px; height:36px;"><i class="fas fa-bolt"></i> Test &amp; Use Bare</button>
@@ -9809,7 +9788,7 @@
                                         <div class="settings-switch-row">
                                             <div>
                                                 <div class="settings-switch-label">Automatically check for updates</div>
-                                                <div class="settings-hint">Checks <a href="https://github.com/nautilus-os/GUST" target="_blank" rel="noopener" style="color:var(--ac);">nautilus-os/GUST</a> on startup and notifies you when a newer build is available.</div>
+                                                <div class="settings-hint">Checks <a href="https://github.com/nautilus-os/GUST" target="_blank" rel="noopener" style="color:var(--ac);">nautilus-os/chatify-proxy</a> on startup and notifies you when a newer build is available.</div>
                                             </div>
                                             <div class="settings-switch on" id="settingsAutoUpdateSwitch">
                                                 <div class="settings-switch-track"><div class="settings-switch-thumb"></div></div>
@@ -9844,14 +9823,14 @@
                                                         <div style="margin-bottom:6px;">
                                                             <span style="color:var(--tx);font-weight:600;">Nautilus Labs</span>
                                                             <span style="color:var(--tx3)"> — </span>
-                                                            The team behind GUST
+                                                            The team behind chatify-proxy
                                                         </div>
                                                         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding-left:2px;">
-                                                            <a href="https://github.com/nautilus-os" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(157,229,255,0.08);border:1px solid rgba(157,229,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">Nautilus Labs <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">:</span>
-                                                            <a href="https://github.com/dinguschan-owo" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(157,229,255,0.08);border:1px solid rgba(157,229,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">dinguschan <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">,</span>
-                                                            <a href="https://github.com/x8rr" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(157,229,255,0.08);border:1px solid rgba(157,229,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">xor <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">,</span>
-                                                            <a href="https://github.com/CompactAIOfficial" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(157,229,255,0.08);border:1px solid rgba(157,229,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">lanefiedler <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">, and</span>
-                                                            <a href="https://github.com/jaysyrk" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(157,229,255,0.08);border:1px solid rgba(157,229,255,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">jayy <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a>
+                                                            <a href="https://github.com/nautilus-os" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(76,175,80,0.08);border:1px solid rgba(76,175,80,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">Nautilus Labs <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">:</span>
+                                                            <a href="https://github.com/dinguschan-owo" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(76,175,80,0.08);border:1px solid rgba(76,175,80,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">dinguschan <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">,</span>
+                                                            <a href="https://github.com/x8rr" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(76,175,80,0.08);border:1px solid rgba(76,175,80,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">xor <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">,</span>
+                                                            <a href="https://github.com/CompactAIOfficial" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(76,175,80,0.08);border:1px solid rgba(76,175,80,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">lanefiedler <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a><span style="color:var(--tx2);font-size:12px;margin-left:-2px;">, and</span>
+                                                            <a href="https://github.com/jaysyrk" target="_blank" rel="noopener" style="color:var(--ac);font-size:12px;text-decoration:none;background:rgba(76,175,80,0.08);border:1px solid rgba(76,175,80,0.2);border-radius:5px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;">jayy <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;opacity:0.7;"></i></a>
                                                         </div>
                                                     </div>
                                                     <div>
@@ -9944,7 +9923,7 @@
                                                 <div class="settings-switch-label">Log retries</div>
                                                 <div class="settings-hint">All fallback retry attempts are always written to the request log, including which WISP server was used.</div>
                                             </div>
-                                            <div style="display:flex;align-items:center;padding:4px 8px;background:rgba(157,229,255,0.07);border:1px solid rgba(157,229,255,0.18);border-radius:6px;font-size:11px;font-family:var(--mono);color:var(--ac);white-space:nowrap;flex-shrink:0;">always on</div>
+                                            <div style="display:flex;align-items:center;padding:4px 8px;background:rgba(76,175,80,0.07);border:1px solid rgba(76,175,80,0.18);border-radius:6px;font-size:11px;font-family:var(--mono);color:var(--ac);white-space:nowrap;flex-shrink:0;">always on</div>
                                         </div>
                                     </div>
                                 </div>
@@ -10047,7 +10026,7 @@
                                         <div class="settings-switch-row" style="align-items:center;">
                                             <div>
                                                 <div class="settings-switch-label">Parallel script and module processing</div>
-                                                <div class="settings-hint">Maximum number of JavaScript and module tasks processed at once. All discovered scripts and modules are still routed through GUST. Higher values use more memory and network capacity. Default: 16.</div>
+                                                <div class="settings-hint">Maximum number of JavaScript and module tasks processed at once. All discovered scripts and modules are still routed through chatify-proxy. Higher values use more memory and network capacity. Default: 16.</div>
                                             </div>
                                             <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
                                                 <button class="settings-btn-icon" id="scriptConcurrencyMinus" title="Decrease"><i class="fas fa-minus"></i></button>
@@ -10193,9 +10172,9 @@
                     position:absolute;
                     pointer-events:none;
                     z-index:50;
-                    outline:2px solid var(--ac,#9de5ff);
+                    outline:2px solid var(--ac,#4caf50);
                     outline-offset:0px;
-                    box-shadow:0 0 0 4px rgba(157,229,255,0.25), inset 0 0 0 9999px rgba(157,229,255,0.20);
+                    box-shadow:0 0 0 4px rgba(76,175,80,0.25), inset 0 0 0 9999px rgba(76,175,80,0.20);
                     border-radius:2px;
                     transition:top .16s cubic-bezier(.2,.8,.2,1),left .16s cubic-bezier(.2,.8,.2,1),width .16s cubic-bezier(.2,.8,.2,1),height .16s cubic-bezier(.2,.8,.2,1);
                 "></div>
@@ -11656,7 +11635,7 @@ if(token){ $('#tok').value=token; start(); }
             <div class="ai-sidebar hidden" id="aiSidebar">
                 <div class="ai-panel-resize-handle" id="aiResizeHandle"></div>
                 <div class="ai-sidebar-head">
-                    <span class="ai-sidebar-title">GUST Assistant <span style="font-size:10px;font-weight:700;color:#ff4444;margin-left:4px;">[experimental]</span></span>
+                    <span class="ai-sidebar-title">chatify-proxy Assistant <span style="font-size:10px;font-weight:700;color:#ff4444;margin-left:4px;">[experimental]</span></span>
                     <div style="display:flex;align-items:center;gap:12px;margin-left:auto;font-size:13px;color:var(--tx2);user-select:none;">
                         <span>Page Context</span>
                         <div class="settings-switch" id="aiContextToggle" title="Let GUST Assistant read page content, URL, and title">
@@ -11670,7 +11649,7 @@ if(token){ $('#tok').value=token; start(); }
                             <div class="ai-welcome-icon">
                                 <i class="fas fa-wand-magic-sparkles" style="color:var(--ac);opacity:1;font-size:28px;"></i>
                             </div>
-                            <h3>GUST Assistant</h3>
+                            <h3>chatify-proxy Assistant</h3>
                             <p>Ask questions about the page you're browsing, get help with site content, or just chat.</p>
                         </div>
                     </div>
@@ -11681,7 +11660,7 @@ if(token){ $('#tok').value=token; start(); }
                             <select class="ai-model-quick-select" id="aiModelQuickSelect" aria-label="AI provider and model"></select>
                         </div>
                         <div class="ai-permission-bar" id="aiPermissionBar">
-                            <span>Allow GUST Assistant to access this page's content, URL, and title?</span>
+                            <span>Allow chatify-proxy Assistant to access this page's content, URL, and title?</span>
                             <div class="perm-btns">
                             <button class="perm-check" id="permAllow" title="Allow"><i class="fas fa-check"></i></button>
                             <button class="perm-x" id="permDeny" title="Deny"><i class="fas fa-times"></i></button>
@@ -16255,7 +16234,7 @@ window._libcurlReady = true;
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Error - Gust Browser</title>
+    <title>Error - chatify-proxy</title>
     ${getProxiedFaStyleTag()}
     ${getProxiedFontsStyleTag()}
     <style>
@@ -16303,13 +16282,13 @@ window._libcurlReady = true;
         
         .error-brand i {
             font-size: 24px;
-            color: #9de5ff;
+            color: #4caf50;
         }
         
         .error-brand span {
             font-size: 20px;
             font-weight: 700;
-            color: #9de5ff;
+            color: #4caf50;
             letter-spacing: 0.02em;
         }
         
@@ -16400,7 +16379,7 @@ window._libcurlReady = true;
         .error-suggestions h3 {
             font-size: 14px;
             font-weight: 600;
-            color: #9de5ff;
+            color: #4caf50;
             margin-bottom: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -16422,7 +16401,7 @@ window._libcurlReady = true;
             content: '•';
             position: absolute;
             left: 0;
-            color: #70d4ff;
+            color: #66bb6a;
         }
         
         .error-actions {
@@ -16448,12 +16427,12 @@ window._libcurlReady = true;
         }
         
         .error-btn-primary {
-            background: #9de5ff;
+            background: #4caf50;
             color: #0d0f12;
         }
         
         .error-btn-primary:hover {
-            background: #70d4ff;
+            background: #66bb6a;
             transform: translateY(-2px);
         }
         
@@ -20096,7 +20075,7 @@ window._libcurlReady = true;
                                             <div style="display:flex;justify-content:space-between;align-items:flex-start;">
                                                 <span style="color:rgba(134,239,172,.8);padding:0 3px">${pl}px</span>
                                                 <!-- Content box -->
-                                                <div style="flex:1;background:rgba(157,229,255,.1);border:1px solid rgba(157,229,255,.25);border-radius:3px;padding:6px 4px;text-align:center;">
+                                                <div style="flex:1;background:rgba(76,175,80,.1);border:1px solid rgba(76,175,80,.25);border-radius:3px;padding:6px 4px;text-align:center;">
                                                     <div style="color:var(--ac);font-size:11px;font-weight:600">${w} × ${h}</div>
                                                     <div style="color:var(--tx3);font-size:9px;margin-top:1px">content</div>
                                                 </div>
@@ -32299,15 +32278,15 @@ _VIEWER_BASE_CSS +
 '.pdf-page-wrap{position:relative;box-shadow:0 4px 20px rgba(0,0,0,.6);line-height:0}' +
 '.pdf-page-lbl{font-size:10px;color:#7d8a98;padding:3px 0 2px;text-align:center;width:100%}' +
 'canvas{display:block;background:#fff}' +
-'#loading{position:fixed;inset:0;background:rgba(13,15,18,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:999;font-size:14px;color:#9de5ff}' +
-'.spinner{width:36px;height:36px;border:3px solid #252b33;border-top-color:#9de5ff;border-radius:50%;animation:spin .7s linear infinite}' +
+'#loading{position:fixed;inset:0;background:rgba(13,15,18,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:999;font-size:14px;color:#4caf50}' +
+'.spinner{width:36px;height:36px;border:3px solid #252b33;border-top-color:#4caf50;border-radius:50%;animation:spin .7s linear infinite}' +
 '@keyframes spin{to{transform:rotate(360deg)}}' +
 '#err{display:none;position:fixed;inset:0;background:#0d0f12;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#ff9595;font-size:14px;z-index:1000}' +
 '</style></head><body>' +
 '<div id="loading"><div class="spinner"></div><span id="loadMsg">Loading PDF\u2026</span></div>' +
 '<div id="err"><i class="fas fa-triangle-exclamation" style="font-size:32px"></i><span id="errMsg">Failed to load PDF</span></div>' +
 '<div id="toolbar">' +
-'  <h1><i class="fas fa-file-pdf" style="color:#9de5ff"></i>' + filename.replace(/</g,'&lt;') + '</h1>' +
+'  <h1><i class="fas fa-file-pdf" style="color:#4caf50"></i>' + filename.replace(/</g,'&lt;') + '</h1>' +
 '  <button class="tb-btn" id="btnFirst" onclick="goFirst()" title="First page"><i class="fas fa-backward-step"></i></button>' +
 '  <button class="tb-btn" id="btnPrev"  onclick="goPrev()"  title="Previous page"><i class="fas fa-chevron-left"></i></button>' +
 '  <span id="pageInfo">\u2014 / \u2014</span>' +
@@ -32429,14 +32408,14 @@ _VIEWER_BASE_CSS +
 '*{margin:0;padding:0;box-sizing:border-box}' +
 'html,body{height:100%;background:#0d0f12;font-family:\'Space Grotesk\',\'Segoe UI\',sans-serif;color:#f0f4f8;display:flex;flex-direction:column;overflow:hidden}' +
 '#toolbar{display:flex;align-items:center;gap:6px;padding:0 12px;background:#181c21;border-bottom:1px solid #2e3540;flex-shrink:0;height:46px;flex-wrap:nowrap}' +
-'#toolbar h1{font-size:13px;font-weight:600;color:#9de5ff;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}' +
+'#toolbar h1{font-size:13px;font-weight:600;color:#4caf50;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}' +
 '.tb-btn{background:#1c2026;border:1px solid #2e3540;color:#b8c4d0;border-radius:6px;height:32px;padding:0 11px;font-size:12px;cursor:pointer;white-space:nowrap;transition:background .12s,color .12s,border-color .12s;display:inline-flex;align-items:center;gap:5px;flex-shrink:0}' +
 '.tb-btn:hover{background:#252b33;color:#f0f4f8;border-color:#3a4250}' +
 '.tb-btn:disabled{opacity:.3;pointer-events:none}' +
-'.tb-btn.active{background:rgba(157,229,255,.12);border-color:rgba(157,229,255,.4);color:#9de5ff}' +
+'.tb-btn.active{background:rgba(76,175,80,.12);border-color:rgba(76,175,80,.4);color:#4caf50}' +
 '.tb-sep{width:1px;height:20px;background:#2e3540;flex-shrink:0;margin:0 2px}' +
 '#zoomInfo{font-size:12px;color:#7d8a98;white-space:nowrap;min-width:38px;text-align:center;cursor:pointer;padding:0 4px}' +
-'#zoomInfo:hover{color:#9de5ff}' +
+'#zoomInfo:hover{color:#4caf50}' +
 '#pageInfo{font-size:12px;color:#7d8a98;white-space:nowrap;min-width:72px;text-align:center}';
 
             // Download via parent shell so it reaches the real browser
@@ -32460,7 +32439,7 @@ getProxiedFaStyleTag() +
 '#info{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(13,15,18,.85);border:1px solid #252b33;border-radius:6px;padding:3px 12px;font-size:11px;color:#7d8a98;pointer-events:none;white-space:nowrap}' +
 '</style></head><body>' +
 '<div id="toolbar">' +
-'  <h1><i class="fas fa-image" style="color:#9de5ff"></i><span>' + filename.replace(/</g,'&lt;') + '</span></h1>' +
+'  <h1><i class="fas fa-image" style="color:#4caf50"></i><span>' + filename.replace(/</g,'&lt;') + '</span></h1>' +
 '  <button class="tb-btn" onclick="zoomOut()" title="Zoom out"><i class="fas fa-magnifying-glass-minus"></i></button>' +
 '  <span id="zoomInfo" onclick="resetZoom()" title="Reset zoom (click)">100%</span>' +
 '  <button class="tb-btn" onclick="zoomIn()" title="Zoom in"><i class="fas fa-magnifying-glass-plus"></i></button>' +
@@ -32535,7 +32514,7 @@ getProxiedFaStyleTag() +
 'video{max-width:100%;max-height:100%;outline:none}' +
 '</style></head><body>' +
 '<div id="toolbar">' +
-'  <h1><i class="fas fa-film" style="color:#9de5ff"></i>' + filename.replace(/</g,'&lt;') + '</h1>' +
+'  <h1><i class="fas fa-film" style="color:#4caf50"></i>' + filename.replace(/</g,'&lt;') + '</h1>' +
 '  <button class="tb-btn" id="dlBtn"><i class="fas fa-download"></i> Download</button>' +
 '</div>' +
 '<div id="vwrap"><video id="vid" controls autoplay></video></div>' +
@@ -32560,13 +32539,13 @@ getProxiedFaStyleTag() +
 '<style>' + _VIEWER_BASE_CSS +
 '#content{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 16px}' +
 '.player{background:#181c21;border:1px solid #2e3540;border-radius:12px;padding:24px 28px;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:420px;width:100%}' +
-'.aud-icon{width:52px;height:52px;border-radius:10px;background:rgba(157,229,255,.08);border:1px solid rgba(157,229,255,.15);display:flex;align-items:center;justify-content:center;font-size:20px;color:#9de5ff;flex-shrink:0}' +
+'.aud-icon{width:52px;height:52px;border-radius:10px;background:rgba(76,175,80,.08);border:1px solid rgba(76,175,80,.15);display:flex;align-items:center;justify-content:center;font-size:20px;color:#4caf50;flex-shrink:0}' +
 '.aud-name{font-size:13px;font-weight:600;color:#f0f4f8;text-align:center;word-break:break-all;line-height:1.4;max-width:100%}' +
 '.aud-mime{font-size:11px;color:#3a4250;font-family:monospace}' +
-'audio{width:100%;accent-color:#9de5ff}' +
+'audio{width:100%;accent-color:#4caf50}' +
 '</style></head><body>' +
 '<div id="toolbar">' +
-'  <h1><i class="fas fa-music" style="color:#9de5ff"></i><span>' + filename.replace(/</g,'&lt;') + '</span></h1>' +
+'  <h1><i class="fas fa-music" style="color:#4caf50"></i><span>' + filename.replace(/</g,'&lt;') + '</span></h1>' +
 '  <button class="tb-btn" id="dlBtn"><i class="fas fa-download"></i> Download</button>' +
 '</div>' +
 '<div id="content">' +
@@ -32636,11 +32615,11 @@ getProxiedFaStyleTag() +
                     _VIEWER_BASE_CSS,
                     '#codewrap{flex:1;overflow:auto}',
                     'pre{padding:20px 24px;font-family:"JetBrains Mono","SF Mono",ui-monospace,monospace;font-size:13px;line-height:1.7;color:#b8c4d0;min-height:100%;tab-size:2;white-space:pre}',
-                    '.kw{color:#9de5ff}.str{color:#8aefb0}.num{color:#f8dc75}.lit{color:#ff9595}.cmt{color:#3a4250;font-style:italic}',
-                    '#wordwrapBtn.active{background:rgba(157,229,255,.12);border-color:rgba(157,229,255,.4);color:#9de5ff}',
+                    '.kw{color:#4caf50}.str{color:#8aefb0}.num{color:#f8dc75}.lit{color:#ff9595}.cmt{color:#3a4250;font-style:italic}',
+                    '#wordwrapBtn.active{background:rgba(76,175,80,.12);border-color:rgba(76,175,80,.4);color:#4caf50}',
                     '</style></head><body>',
                     '<div id="toolbar">',
-                    '  <h1><i class="fas fa-file-code" style="color:#9de5ff"></i><span>' + esc_fn + '</span></h1>',
+                    '  <h1><i class="fas fa-file-code" style="color:#4caf50"></i><span>' + esc_fn + '</span></h1>',
                     '  <span style="font-size:11px;color:#3a4250;font-family:monospace;margin-right:4px" id="mimeEl"></span>',
                     '  <button class="tb-btn" id="wordwrapBtn" onclick="toggleWrap()"><i class="fas fa-align-left"></i> Wrap</button>',
                     '  <button class="tb-btn" onclick="copyAll()"><i class="fas fa-copy"></i> Copy</button>',
@@ -32675,7 +32654,7 @@ getProxiedFaStyleTag() +
 '.hint{font-size:12px;color:#5a6370;line-height:1.6}' +
 '.btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}' +
 '.btn{border-radius:8px;height:32px;padding:0 16px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .12s,color .12s;border:1px solid transparent;font-family:inherit}' +
-'.btn-primary{background:#9de5ff;color:#0b1015;border-color:#9de5ff}.btn-primary:hover{background:#70d4ff}' +
+'.btn-primary{background:#4caf50;color:#0b1015;border-color:#4caf50}.btn-primary:hover{background:#66bb6a}' +
 '.btn-sec{background:#1c2026;color:#b8c4d0;border-color:#2e3540}.btn-sec:hover{background:#252b33;color:#f0f4f8}' +
 '</style></head><body>' +
 '<div class="card">' +
@@ -32721,12 +32700,12 @@ getProxiedFaStyleTag() +
 '*{margin:0;padding:0;box-sizing:border-box}' +
 'html,body{height:100%;background:#0d0f12;font-family:\'Space Grotesk\',\'Segoe UI\',sans-serif;color:#f0f4f8;display:flex;align-items:center;justify-content:center}' +
 '.card{background:#181c21;border:1px solid #252b33;border-radius:14px;padding:32px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:440px;width:90%;box-shadow:0 4px 24px rgba(0,0,0,.4);text-align:center}' +
-'.icon{width:64px;height:64px;border-radius:14px;background:rgba(157,229,255,.07);border:1px solid rgba(157,229,255,.12);display:flex;align-items:center;justify-content:center;font-size:26px;color:#9de5ff}' +
+'.icon{width:64px;height:64px;border-radius:14px;background:rgba(76,175,80,.07);border:1px solid rgba(76,175,80,.12);display:flex;align-items:center;justify-content:center;font-size:26px;color:#4caf50}' +
 'h1{font-size:14px;font-weight:600;color:#f0f4f8;word-break:break-all;line-height:1.5}' +
 '.meta{font-size:11px;color:#3a4250;font-family:monospace}' +
 '.btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}' +
-'.dl-btn{background:#9de5ff;color:#0b1015;border:none;border-radius:8px;height:32px;padding:0 20px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .12s}' +
-'.dl-btn:hover{background:#70d4ff}' +
+'.dl-btn{background:#4caf50;color:#0b1015;border:none;border-radius:8px;height:32px;padding:0 20px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .12s}' +
+'.dl-btn:hover{background:#66bb6a}' +
 '.sec-btn{background:#1c2026;border:1px solid #2e3540;color:#b8c4d0;border-radius:8px;height:32px;padding:0 14px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .12s,color .12s}' +
 '.sec-btn:hover{background:#252b33;color:#f0f4f8}' +
 '</style></head><body>' +
@@ -34426,9 +34405,9 @@ _VIEWER_DL_JS +
                     const highlightStyle = doc.createElement('style');
                     highlightStyle.textContent = `
                         .gust-highlight {
-                            outline: 2px solid rgba(100, 210, 255, 0.9) !important;
+                            outline: 2px solid rgba(76,175,80, 0.9) !important;
                             outline-offset: 0px !important;
-                            box-shadow: inset 0 0 0 9999px rgba(100, 210, 255, 0.12) !important;
+                            box-shadow: inset 0 0 0 9999px rgba(76,175,80, 0.12) !important;
                         }
                     `;
                     doc.head.appendChild(highlightStyle);
@@ -35304,7 +35283,7 @@ _VIEWER_DL_JS +
                 if (!url || url === HOME_INTERNAL || isSettingsPage(url) || url.startsWith("gust://")) {
                     iconEl.className = "site-info-icon neutral";
                     iconI.className = "fas fa-wind";
-                    title.textContent = "Gust Browser";
+                    title.textContent = "chatify-proxy";
                     subtitle.textContent = "Internal page";
                     hostEl.textContent = "gust://";
                     protoEl.innerHTML = `<span class="ok">Internal</span>`;
@@ -35634,7 +35613,7 @@ _VIEWER_DL_JS +
                 const queued = fetchQueue?.length ?? 0;
 
                 const memBar = memPct != null
-                    ? `<div style="height:3px;background:var(--bd);border-radius:2px;margin-top:6px;overflow:hidden;"><div style="height:100%;width:${memPct}%;background:rgba(100,210,255,0.6);border-radius:2px;transition:width .4s;"></div></div>`
+                    ? `<div style="height:3px;background:var(--bd);border-radius:2px;margin-top:6px;overflow:hidden;"><div style="height:100%;width:${memPct}%;background:rgba(76,175,80,0.6);border-radius:2px;transition:width .4s;"></div></div>`
                     : '';
 
                 metricsBody.innerHTML = `
@@ -37329,7 +37308,7 @@ _VIEWER_DL_JS +
                     wispUploadDrop.addEventListener('dragover', e => {
                         e.preventDefault();
                         wispUploadDrop.style.borderColor = 'var(--ac)';
-                        wispUploadDrop.style.background = 'rgba(157,229,255,0.06)';
+                        wispUploadDrop.style.background = 'rgba(76,175,80,0.06)';
                     });
                     wispUploadDrop.addEventListener('dragleave', () => {
                         wispUploadDrop.style.borderColor = '';
@@ -37417,7 +37396,7 @@ _VIEWER_DL_JS +
                             const on = f === _poolTypeFilter;
                             const accent = f === 'wisp' ? '#38bdf8' : (f === 'bare' ? '#facc15' : 'var(--ac)');
                             b.style.borderColor = on ? accent : '';
-                            b.style.background = on ? (f === 'wisp' ? 'rgba(56,189,248,0.14)' : (f === 'bare' ? 'rgba(250,204,21,0.14)' : 'rgba(157,229,255,0.12)')) : '';
+                            b.style.background = on ? (f === 'wisp' ? 'rgba(56,189,248,0.14)' : (f === 'bare' ? 'rgba(250,204,21,0.14)' : 'rgba(76,175,80,0.12)')) : '';
                         });
                         _wispPoolVisibleLimit = 80;
                         renderWispPoolList();
@@ -39595,12 +39574,12 @@ _VIEWER_DL_JS +
                 _maybeStartTutorial();
                 setTimeout(() => {
                     if (typeof window._checkGustUpdates === 'function') {
-                        window._checkGustUpdates(false);
+                        
                     }
                 }, 1500);
             };
             // Re-enable the welcome tour so it appears automatically after the browser is ready.
-            _tutorialWaiting = true;
+            _tutorialWaiting = false;
             _maybeStartTutorial();
 
             // ── Fullscreen logic ──────────────────────────────────────────────
@@ -40001,8 +39980,8 @@ _VIEWER_DL_JS +
                     if (_activeProvider === 'custom') _loadAIModels();
                 });
                 setTimeout(_loadAIModels, 0);
-                const _SYSTEM_CTX   = 'You are the GUST Browser\'s AI assistant, GUST Assistant. Reply like a smart friend texting: natural and direct. Be concise but don\'t force brevity if the topic requires more detail. You cannot read the active page content, URL, or title until the user grants Page Context. If the user asks about the active page, including what it says, its URL, or its title/name, explain that you need permission to access the page content, URL, and title, then always append *exactly* this string with zero changes: `function assistantRequestPageContext` — no variations, no abbreviations, no different wording will work. Do NOT write "assistantPageContext", "requestPageContext", "getPageContext", "viewPageContent", or anything else. It MUST be `function assistantRequestPageContext` verbatim. If the user responds with "Approved" followed by page context (content, URL, title, language, viewport), use that information to answer their questions about the page. If the user responds with "Denied" to your request, accept the denial and move on.';
-                const _SYSTEM_NOCTX = 'You are the GUST Browser\'s AI assistant, GUST Assistant. Reply like a smart friend texting: natural, direct, and to the point. Be concise but don\'t force brevity if the topic requires more detail. Only state facts. Do not guess or speculate. If you don\'t know something, say so.';
+                const _SYSTEM_CTX   = 'You are the chatify-proxy\'s AI assistant, GUST Assistant. Reply like a smart friend texting: natural and direct. Be concise but don\'t force brevity if the topic requires more detail. You cannot read the active page content, URL, or title until the user grants Page Context. If the user asks about the active page, including what it says, its URL, or its title/name, explain that you need permission to access the page content, URL, and title, then always append *exactly* this string with zero changes: `function assistantRequestPageContext` — no variations, no abbreviations, no different wording will work. Do NOT write "assistantPageContext", "requestPageContext", "getPageContext", "viewPageContent", or anything else. It MUST be `function assistantRequestPageContext` verbatim. If the user responds with "Approved" followed by page context (content, URL, title, language, viewport), use that information to answer their questions about the page. If the user responds with "Denied" to your request, accept the denial and move on.';
+                const _SYSTEM_NOCTX = 'You are the chatify-proxy\'s AI assistant, GUST Assistant. Reply like a smart friend texting: natural, direct, and to the point. Be concise but don\'t force brevity if the topic requires more detail. Only state facts. Do not guess or speculate. If you don\'t know something, say so.';
                 function _systemPrompt() { return _useContext ? _SYSTEM_CTX : _SYSTEM_NOCTX; }
 
                 let _history   = [];
@@ -44172,7 +44151,7 @@ _VIEWER_DL_JS +
                             const last = st.pts[st.pts.length - 1];
                             d += ' L' + last[0].toFixed(1) + ' ' + last[1].toFixed(1);
                         }
-                        const col = tint ? '#ffffff' : (st.color || '#9de5ff');
+                        const col = tint ? '#ffffff' : (st.color || '#4caf50');
                         return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + (st.size || 8) + '" stroke-linecap="round" stroke-linejoin="round"/>';
                     }).join('');
                     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144">' + paths + '</svg>';
@@ -44189,7 +44168,7 @@ _VIEWER_DL_JS +
                         ctx.lineCap = 'round';
                         ctx.lineJoin = 'round';
                         ctx.lineWidth = st.size || 8;
-                        ctx.strokeStyle = st.color || '#9de5ff';
+                        ctx.strokeStyle = st.color || '#4caf50';
                         ctx.moveTo(st.pts[0][0], st.pts[0][1]);
                         if (st.pts.length === 1) ctx.lineTo(st.pts[0][0] + 0.1, st.pts[0][1] + 0.1);
                         else {
@@ -44321,7 +44300,7 @@ _VIEWER_DL_JS +
                             e.preventDefault();
                             cv.setPointerCapture(e.pointerId);
                             _cskinDrawing = true;
-                            _cskinStrokes.push({ color: bCol ? bCol.value : '#9de5ff', size: bSize ? parseInt(bSize.value, 10) : 8, pts: [getPt(e)] });
+                            _cskinStrokes.push({ color: bCol ? bCol.value : '#4caf50', size: bSize ? parseInt(bSize.value, 10) : 8, pts: [getPt(e)] });
                             _cskinRedrawCanvas();
                         });
                         cv.addEventListener('pointermove', e => {
@@ -44616,7 +44595,7 @@ _VIEWER_DL_JS +
                 function spawnSparkles(x, y, count, customColors) {
                     if (!enabled || reducedMotion()) return;
                     const glyphs = ['❄', '✦', '✧', '✶'];
-                    const colors = customColors || ['#9de5ff', '#ffd166', '#ffffff', '#ff6b8a', '#58e09b'];
+                    const colors = customColors || ['#4caf50', '#ffd166', '#ffffff', '#ff6b8a', '#58e09b'];
                     const n = Math.min(14, count || 8);
                     for (let i = 0; i < n; i++) {
                         const el = document.createElement('span');
@@ -44703,7 +44682,7 @@ _VIEWER_DL_JS +
                         searchSnowDepth = 1.0;
                         omniSnowDepth = 0.85;
                         updateSnowPileVisuals();
-                        showHolidayToast('<i class="fas fa-wind" style="color:#9de5ff;"></i> BLIZZARD MODE! Type to plow it out!');
+                        showHolidayToast('<i class="fas fa-wind" style="color:#4caf50;"></i> BLIZZARD MODE! Type to plow it out!');
                     } else if (egg === 'grinch') {
                         document.documentElement.setAttribute('data-holiday-egg', 'grinch');
                         if (grinchTimer) clearTimeout(grinchTimer);
@@ -44714,7 +44693,7 @@ _VIEWER_DL_JS +
                         showHolidayToast('<i class="fas fa-face-grin-squint" style="color:#46e068;"></i> The Grinch stole the Christmas lights!');
                     } else if (egg === 'jingle') {
                         playJingleBellsSong();
-                        spawnSparkles(cw * 0.5, ch * 0.35, 14, ['#ffd166', '#ff4d6d', '#9de5ff', '#58e09b']);
+                        spawnSparkles(cw * 0.5, ch * 0.35, 14, ['#ffd166', '#ff4d6d', '#4caf50', '#58e09b']);
                         showHolidayToast('<i class="fas fa-music" style="color:#ffd166;"></i> Jingle Bells, Jingle Bells!');
                     } else if (egg === 'rudolph') {
                         launchSleigh();
@@ -45035,9 +45014,9 @@ _VIEWER_DL_JS +
                             if (!enabled) return;
                             e.stopPropagation();
                             const r = timeIcon.getBoundingClientRect();
-                            spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, 12, ['#ffd166', '#9de5ff', '#ffffff']);
+                            spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, 12, ['#ffd166', '#4caf50', '#ffffff']);
                             playLullabyChime();
-                            showHolidayToast('<i class="fas fa-moon" style="color:#9de5ff;"></i> Silent night, cozy browsing!');
+                            showHolidayToast('<i class="fas fa-moon" style="color:#4caf50;"></i> Silent night, cozy browsing!');
                         });
                     }
 
@@ -45174,7 +45153,7 @@ _VIEWER_DL_JS +
                             if (snowmanClicks === 3) {
                                 sm.classList.add('crowned');
                                 triggerFlurry(r.left + r.width / 2, r.top + 14, 36);
-                                spawnSparkles(r.left + r.width / 2, r.top + 12, 12, ['#ffd166', '#9de5ff', '#ffffff']);
+                                spawnSparkles(r.left + r.width / 2, r.top + 12, 12, ['#ffd166', '#4caf50', '#ffffff']);
                                 playJingleBellsSong();
                                 showHolidayToast('<i class="fas fa-crown" style="color:#ffd166;"></i> All hail King Frosty!');
                             } else {
@@ -45193,7 +45172,7 @@ _VIEWER_DL_JS +
                         gift.title = 'Open holiday gift!';
                         const giftMessages = [
                             '<i class="fas fa-gift" style="color:#ffd166;"></i> +100 Winter Browsing Speed!',
-                            '<i class="fas fa-snowflake" style="color:#9de5ff;"></i> Hint: Try typing "blizzard" or "grinch" in search!',
+                            '<i class="fas fa-snowflake" style="color:#4caf50;"></i> Hint: Try typing "blizzard" or "grinch" in search!',
                             '<i class="fas fa-mug-hot" style="color:#ff8c6b;"></i> Stay cozy while browsing GUST!',
                             '<i class="fas fa-music" style="color:#ffd166;"></i> Hint: Type "jingle" in search for a tune!',
                             '<i class="fas fa-star" style="color:#ffd166;"></i> Happy Holidays from Nautilus Labs!'
@@ -47580,7 +47559,7 @@ _VIEWER_DL_JS +
 
             (function initGustLink() {
                 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-                const COLORS = ['#9de5ff', '#8aefb0', '#f8dc75', '#ff9595', '#d5a6ff', '#ffb870', '#7ef2e2'];
+                const COLORS = ['#4caf50', '#8aefb0', '#f8dc75', '#ff9595', '#d5a6ff', '#ffb870', '#7ef2e2'];
                 const ADJS = ['Cosmic', 'Turbo', 'Neon', 'Swift', 'Pixel', 'Solar', 'Chill', 'Nova', 'Hyper', 'Frost'];
                 const NOUNS = ['Fox', 'Panda', 'Comet', 'Lynx', 'Otter', 'Hawk', 'Wolf', 'Koala', 'Spark', 'Orca'];
                 const BROKERS = [
@@ -48258,7 +48237,7 @@ _VIEWER_DL_JS +
 
                 function drawSegment(x1, y1, x2, y2, color) {
                     if (!ctx || !canvas) return;
-                    ctx.strokeStyle = color || '#9de5ff';
+                    ctx.strokeStyle = color || '#4caf50';
                     ctx.lineWidth = 3;
                     ctx.lineCap = 'round';
                     ctx.beginPath();
@@ -48291,7 +48270,7 @@ _VIEWER_DL_JS +
                         nearbyPeers.set(msg.id, {
                             id: msg.id,
                             name: msg.name || 'GUST User',
-                            color: msg.color || '#9de5ff',
+                            color: msg.color || '#4caf50',
                             dropCode: msg.dropCode || '',
                             partyCode: msg.partyCode || '',
                             partyTitle: msg.partyTitle || '',
@@ -48366,7 +48345,7 @@ _VIEWER_DL_JS +
 
                     if (party.code && topic === 'gust/v1/room/' + party.code) {
                         if (msg.t === 'join') {
-                            party.peers.set(msg.id, { name: msg.name || 'Peer', color: msg.color || '#9de5ff' });
+                            party.peers.set(msg.id, { name: msg.name || 'Peer', color: msg.color || '#4caf50' });
                             updatePartyUI();
                             appendChat('', '', `${msg.name || 'Peer'} joined`, true);
                             mqtt.publish('gust/v1/room/' + party.code, {
@@ -48377,7 +48356,7 @@ _VIEWER_DL_JS +
                                 url: (party.syncUrl && getActiveTab() && getActiveTab().url !== HOME_INTERNAL) ? getActiveTab().url : ''
                             });
                         } else if (msg.t === 'welcome') {
-                            party.peers.set(msg.id, { name: msg.name || 'Peer', color: msg.color || '#9de5ff' });
+                            party.peers.set(msg.id, { name: msg.name || 'Peer', color: msg.color || '#4caf50' });
                             updatePartyUI();
                             if (party.syncUrl && msg.url && getActiveTab() && getActiveTab().url === HOME_INTERNAL) {
                                 party.suppressNavUntil = Date.now() + 2500;
@@ -48408,13 +48387,13 @@ _VIEWER_DL_JS +
                                 }
                             } catch {}
                         } else if (msg.t === 'ptr') {
-                            updatePeerCursor(msg.id, msg.name || 'Peer', msg.color || '#9de5ff', msg.x, msg.y);
+                            updatePeerCursor(msg.id, msg.name || 'Peer', msg.color || '#4caf50', msg.x, msg.y);
                         } else if (msg.t === 'draw') {
                             drawSegment(msg.x1, msg.y1, msg.x2, msg.y2, msg.color);
                         } else if (msg.t === 'draw-clear') {
                             if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
                         } else if (msg.t === 'chat' && msg.text) {
-                            appendChat(msg.name || 'Peer', msg.color || '#9de5ff', msg.text);
+                            appendChat(msg.name || 'Peer', msg.color || '#4caf50', msg.text);
                         } else if (msg.t === 'react' && msg.emoji) {
                             floatReaction(msg.emoji);
                         }
@@ -48628,14 +48607,14 @@ _VIEWER_DL_JS +
                 </mask>
             </defs>
             <rect width="100%" height="100%" fill="rgba(0,0,0,0.48)" mask="url(#spotMask)" id="spotOverlay" />
-            <rect id="spotRing" x="0" y="0" width="0" height="0" rx="12" fill="none" stroke="var(--ac, #9de5ff)"
+            <rect id="spotRing" x="0" y="0" width="0" height="0" rx="12" fill="none" stroke="var(--ac, #4caf50)"
                 stroke-width="1" />
         </svg>
         <div id="tutorialCloneWrap" style="position:absolute;inset:0;pointer-events:none;z-index:2;">
             <!-- pointer-events:none so the clone is visual-only; the SVG backdrop above intercepts all background clicks -->
         </div>
         <div id="tutorialRing"
-            style="position:absolute;pointer-events:none;border:1.5px solid #9de5ff;border-radius:8px;display:none;transition:none;z-index:3;">
+            style="position:absolute;pointer-events:none;border:1.5px solid #4caf50;border-radius:8px;display:none;transition:none;z-index:3;">
         </div>
         <div id="tutorialCard" style="
                         position:absolute;
@@ -48644,7 +48623,7 @@ _VIEWER_DL_JS +
                         border:1px solid var(--ac);
                         border-radius:16px;
                         padding:24px 26px 20px;
-                        box-shadow:0 12px 50px rgba(0,0,0,0.7), 0 0 0 1px rgba(100,210,255,0.08);
+                        box-shadow:0 12px 50px rgba(0,0,0,0.7), 0 0 0 1px rgba(76,175,80,0.08);
                         pointer-events:all;
                         transition: opacity .15s ease, transform .2s cubic-bezier(0.34, 1.56, 0.64, 1);
                         opacity:0;
@@ -48658,7 +48637,7 @@ _VIEWER_DL_JS +
             <div style="display:flex;align-items:flex-start;gap:14px;margin-bottom:14px;">
                 <div id="tutorialIcon" style="
                                 width:42px;height:42px;border-radius:11px;
-                                background:rgba(100,210,255,0.12);
+                                background:rgba(76,175,80,0.12);
                                 display:flex;align-items:center;justify-content:center;
                                 flex-shrink:0;color:var(--ac);font-size:18px;
                             "></div>
@@ -48689,6 +48668,46 @@ _VIEWER_DL_JS +
         </div>
     </div>
 
+<style id="chatifyTheme">
+#fullscreenBtn,#historyBtn,#home,#findOmniBtn,#bookmarkBtn,#go,#securityChip,#metricsBtn,#titlebarStatus,#showBookmarksBtn,#extBar,#extPuzzleBtn,#devToggle,#codeBtn,#gustLinkBtn,#aiBtn,#blockToggle,#bookmarksWrap,#ntGithubBtn,#ntDiscordBtn,#ntWallpaperBtn,#gustCredit,#ntBg,#ntFavorites,#ntEngine,#tutorialOverlay,#gustUpdateToast,.nt-header,.nt-overlay{display:none!important}
+:root,body,html[data-skin],body[class]{--ac:#4caf50!important;--ac2:#66bb6a!important}
+.nt-brand{display:flex!important;flex-direction:column;align-items:center;gap:8px;letter-spacing:0!important}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style id="chatifySkin">
+html:root,html body{--ui:Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important;--bg0:#f5f5f5!important;--bg1:#ffffff!important;--bg2:#ffffff!important;--bg3:#fafafa!important;--bg-elevated:#ffffff!important;--bd:#cccccc!important;--bd2:#cccccc!important;--tx:#333333!important;--tx2:#555555!important;--tx3:#777777!important;--surface:rgba(0,0,0,.07)!important;--surface2:rgba(0,0,0,.07)!important;--ac:#4caf50!important;--ac2:#4caf50!important;--err:#c62828!important;--warn:#8a6100!important;--ok:#2e7d32!important;color-scheme:light}
+html[data-cf="dark"],html[data-cf="dark"] body{--bg0:#1a1a1a!important;--bg1:#2c2c2c!important;--bg2:#2c2c2c!important;--bg3:#333333!important;--bg-elevated:#2c2c2c!important;--bd:#555555!important;--bd2:#555555!important;--tx:#ffffff!important;--tx2:#d0d0d0!important;--tx3:#a0a0a0!important;--surface:rgba(255,255,255,.1)!important;--surface2:rgba(255,255,255,.1)!important;--ac:#45a049!important;--ac2:#45a049!important;--err:#ff9595!important;--warn:#f8dc75!important;--ok:#8aefb0!important;color-scheme:dark}
+body,button,input,select,textarea{font-family:Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important}
+body{background:var(--bg0)!important;color:var(--tx)!important}
+.titlebar{background:var(--bg0)!important;border:none!important}
+.tab,.tab-add{border-radius:50px!important}
+.tab.active{background:#4caf50!important;border-color:#4caf50!important;color:#fff!important}
+.tab.active *{color:#fff!important}
+.navbar{background:var(--ac)!important;border:none!important;border-radius:50px;margin:0 12px 6px;padding:8px 14px!important;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+.navbar .nav-pill-group{background:transparent!important;border:none!important}
+.navbar .nav-btn,.navbar .tool-btn,#cfTheme{background:transparent!important;border-color:transparent!important;color:#fff!important}
+.navbar .omnibox{background:rgba(255,255,255,.2)!important;border:1px solid rgba(255,255,255,.35)!important}
+.navbar .url-input{color:#fff!important;font-weight:500}
+#cfTheme{cursor:pointer;font-size:18px;width:34px;height:34px;flex-shrink:0}
+.view{background:var(--bg0)!important;border-color:var(--bd)!important;border-radius:20px!important}
+#newtab{background:var(--bg0)!important}
+#newtab .nt-content{margin:auto;width:min(780px,92%);height:auto;min-height:360px;background:var(--bg1);border:1px solid var(--bd);border-radius:28px;box-shadow:0 25px 60px rgba(0,0,0,.2);top:50%;transform:translateY(-50%)}
+#newtab .nt-brand{color:var(--tx)!important;font:700 32px Roboto,system-ui,-apple-system,'Segoe UI',Arial,sans-serif!important}
+#newtab .nt-brand span{color:var(--tx)!important;background:none!important;-webkit-text-fill-color:currentColor}
+#newtab .nt-search{margin-top:8px}
+#newtab .nt-search input{background:var(--bg3)!important;border:2px solid var(--bd)!important;border-radius:12px!important;color:var(--tx)!important}
+#newtab .nt-search input:focus{border-color:var(--ac)!important;box-shadow:0 0 0 3px rgba(76,175,80,.12)}
+#ntSearchBtn{background:var(--ac)!important;color:#fff!important;border-radius:50%!important;width:48px;height:48px;flex-shrink:0}
+</style>
+<script id="chatifyThemeToggle">
+(function(){var r=document.documentElement,n=document.querySelector('.navbar');if(!n)return;
+var b=document.createElement('button');b.id='cfTheme';b.type='button';b.title='Toggle light/dark mode';b.setAttribute('aria-label',b.title);
+function set(t){r.setAttribute('data-cf',t);b.textContent=t==='dark'?'\u2600':'\u263E';}
+var t;try{t=localStorage.getItem('chatify-theme')}catch(e){}
+set(t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+b.onclick=function(){var x=r.getAttribute('data-cf')==='dark'?'light':'dark';set(x);try{localStorage.setItem('chatify-theme',x)}catch(e){}};
+n.appendChild(b);})();
+</script>
 </body>
 
 </html>

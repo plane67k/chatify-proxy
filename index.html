@@ -27,7 +27,7 @@
     <meta name="description" content="GUST: A service worker -less web proxy" />
     <title>Chatify-proxy</title>
     <link rel="icon" type="image/png" href="https://res.cloudinary.com/dceqg5cky/image/upload/v1761362743/SDG_log-removebg-preview_bslq5d.png">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; connect-src ws: wss: blob: data: https: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src blob: data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src blob: data: https://res.cloudinary.com https://4kwallpapers.com https://www.google.com https://*.gstatic.com; media-src blob: data:; frame-src blob: data: about:; child-src blob: data: about:; worker-src blob: data:; object-src blob: data:; manifest-src 'none';" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; connect-src ws: wss: blob: data: https: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src blob: data: https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src blob: data: https://res.cloudinary.com https://4kwallpapers.com https://www.google.com https://*.gstatic.com https://i.ytimg.com https://*.ytimg.com https://*.ggpht.com https://*.googleusercontent.com; media-src blob: data:; frame-src blob: data: about:; child-src blob: data: about:; worker-src blob: data:; object-src blob: data:; manifest-src 'none';" />
     <!-- Shell UI icons, fonts, and helper assets load directly through the browser for instant startup & zero WISP/base64 overhead (with automatic WISP fallback if blocked; proxied page iframes remain strictly locked to GUST_STRICT_FRAME_CSP) -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15437,7 +15437,7 @@ window._libcurlReady = true;
             const copyLogsBtn = $("copyLogs");
 
             let curl = null;
-            const GUST_STRICT_FRAME_CSP = "default-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; connect-src blob: data:; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; style-src 'unsafe-inline' blob: data:; font-src blob: data:; img-src blob: data:; media-src blob: data:; frame-src blob: data: about:; child-src blob: data: about:; worker-src blob: data:; object-src blob: data:; manifest-src 'none'; form-action 'none';";
+            const GUST_STRICT_FRAME_CSP = "default-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; connect-src blob: data:; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data:; style-src 'unsafe-inline' blob: data:; font-src blob: data:; img-src blob: data: https://i.ytimg.com https://*.ytimg.com https://*.ggpht.com https://*.googleusercontent.com; media-src blob: data:; frame-src blob: data: about:; child-src blob: data: about:; worker-src blob: data:; object-src blob: data:; manifest-src 'none'; form-action 'none';";
 
             window._gustProxiedFontAwesomeCss = window._gustProxiedFontAwesomeCss || '';
             window._gustProxiedFontsCss = window._gustProxiedFontsCss || '';
@@ -48758,7 +48758,7 @@ body{background:var(--bg0)!important;color:var(--tx)!important}
 #ntSearchBtn{transition:transform .25s,box-shadow .25s}
 #ntSearchBtn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(76,175,80,.3)}
 .cp-panel{grid-column:2;grid-row:1/-1;align-self:stretch;justify-self:stretch;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;color:#fff;text-align:center;background:linear-gradient(145deg,#2e7d32 0%,#1b5e20 50%,#0d3b0f 100%)}
-.cp-panel::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),url('https://4kwallpapers.com/images/wallpapers/glossy-green--25334.jpg') center/cover no-repeat;opacity:1}
+.cp-panel::before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(76,175,80,.58),rgba(27,94,32,.70)),url('https://4kwallpapers.com/images/wallpapers/glossy-green--25334.jpg') center/cover no-repeat;opacity:1}
 .cp-panel>*{position:relative}
 .cp-panel h2{font-size:1.8rem;font-weight:800;margin:0 0 6px;letter-spacing:-.5px;color:#fff}
 .cp-panel p{font-size:.9rem;opacity:.85;margin:0}

@@ -15364,7 +15364,7 @@ window._libcurlReady = true;
                 toEvict.forEach(item => unloadTabFrame(item.tid, true));
             }
 
-            setInterval(() => { try { enforceLiveTabCap(); enforceBlobCap(); } catch (e) {} }, 15000);
+            setInterval(() => { try { enforceLiveTabCap(); enforceBlobCap(); const _pm = performance.memory; if (_pm && _pm.usedJSHeapSize / _pm.jsHeapSizeLimit > 0.7) { clearMemoryCache(); tabs.forEach(t => { if (t.id !== activeTabId) freeTabBlob(t); }); } } catch (e) {} }, 15000);
             if (frame) {
                 tabFrames.set(1, frame);
                 frame.dataset.gustTabId = '1';
@@ -17619,6 +17619,7 @@ window._libcurlReady = true;
             function setPageLSItem(origin, k, v) { (pageLS[origin] = pageLS[origin] || {})[String(k)] = String(v); savePageLS(); }
             function removePageLSItem(origin, k) { if (pageLS[origin]) { delete pageLS[origin][String(k)]; savePageLS(); } }
             function clearPageLS(origin) { if (pageLS[origin]) { delete pageLS[origin]; savePageLS(); } }
+            window.__cpPageLS = { get: getPageLS, set: setPageLSItem };
 
             function splitSetCookie(header) {
                 if (!header) return [];
@@ -18737,7 +18738,7 @@ window._libcurlReady = true;
             async function setCache(url, data, mime, headers, cookieBearing, metadata, finalUrl = '') {
                 if (!cacheDB) return;
                 const size = data.byteLength || 0;
-                if (size > MAX_CACHE_SIZE * 0.25) return;
+                if (size > MAX_CACHE_SIZE * 0.25 || size > 6 * 1024 * 1024) return;
                 _idbWriteQueue.set(url, {
                     url,
                     data,
@@ -18756,7 +18757,8 @@ window._libcurlReady = true;
                     lastAccessed: Date.now(),
                     size,
                 });
-                if (_idbWriteQueue.size >= 32) {
+                let _qb = 0; for (const _v of _idbWriteQueue.values()) _qb += _v.size || 0;
+                if (_idbWriteQueue.size >= 32 || _qb > 16 * 1024 * 1024) {
                     _flushIdbWrites();
                 } else {
                     _scheduleIdbFlush();
@@ -21496,7 +21498,7 @@ window._libcurlReady = true;
                             if (!cacheMetadata.canStore) {
                                 deleteMemoryCache(_storeKey);
                                 deleteCache(_storeKey);
-                            } else if (!requestCachePolicy.noStore && r.buf && r.buf.byteLength > 0) {
+                            } else if (!requestCachePolicy.noStore && r.buf && r.buf.byteLength > 0 && r.buf.byteLength <= 6 * 1024 * 1024 && !/videoplayback|googlevideo\.com|\.(?:m3u8|mpd|m4s|ts|mp4|webm|m4a|mp3)(?:$|[?#])/i.test(job.url) && !/^(?:video|audio)\//i.test(String(r.mime || ''))) {
                                 const _cookieBearing = !!(r.usedCookies || cacheMetadata.isPrivate);
                                 const _finalUrl = r.finalUrl || job.url;
                                 setMemoryCache(_storeKey, {
@@ -48815,6 +48817,11 @@ $('cpCkImport').addEventListener('click',function(){
  }catch(e){say('Could not read that text: '+e.message,0);}});
 $('cpCkClear').addEventListener('click',function(){if(window.__cpCookies&&confirm('Delete all saved cookies?')){window.__cpCookies.clear();say('All cookies cleared.',1);}});
 })();
+</script>
+<script id="cpYtQuality">
+/* Start YouTube at 480p (only if you have not chosen a quality yet): far less memory than auto/1080p. Change it any time in the player. */
+(function(){try{var h=window.__cpPageLS;if(!h)return;var o='https://www.youtube.com';if(h.get(o)['yt-player-quality'])return;var n=Date.now();
+h.set(o,'yt-player-quality',JSON.stringify({data:JSON.stringify({quality:480,previousQuality:480}),expiration:n+2592000000,creation:n}));}catch(e){}})();
 </script>
 </body>
 
